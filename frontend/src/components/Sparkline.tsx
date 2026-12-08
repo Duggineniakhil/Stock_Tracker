@@ -16,7 +16,7 @@ interface SparklineProps {
     colorDown?: string;
 }
 
-const Sparkline = ({ symbol, trend, colorUp = '#10e39a', colorDown = '#ff5c6c' }: SparklineProps) => {
+const Sparkline = ({ symbol, trend, colorUp = '#12804a', colorDown = '#c8372d' }: SparklineProps) => {
     const chartRef = useRef<HTMLCanvasElement | null>(null);
     const chartInstance = useRef<Chart | null>(null);
     const [history, setHistory] = useState<PricePoint[]>([]);

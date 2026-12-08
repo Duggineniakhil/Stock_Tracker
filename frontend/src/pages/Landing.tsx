@@ -224,7 +224,7 @@ const Landing = () => {
                         <div className="lp-mini-alloc" aria-hidden="true">
                             <i style={{ width: '46%', background: '#10e39a' }} />
                             <i style={{ width: '24%', background: '#4f8cff' }} />
-                            <i style={{ width: '18%', background: '#9b87ff' }} />
+                            <i style={{ width: '18%', background: '#e8590c' }} />
                             <i style={{ width: '12%', background: '#ffc042' }} />
                         </div>
                     </article>

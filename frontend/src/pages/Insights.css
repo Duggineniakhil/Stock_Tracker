@@ -34,9 +34,9 @@
     letter-spacing: 0;
     text-transform: none;
 }
-.tag-bull { background: rgba(16, 227, 154, 0.1); color: var(--market-green); }
-.tag-bear { background: rgba(255, 92, 108, 0.1); color: var(--market-red); }
-.tag-warn { background: rgba(255, 192, 66, 0.1); color: var(--market-yellow); }
+.tag-bull { background: rgba(29, 107, 71, 0.1); color: var(--market-green); }
+.tag-bear { background: rgba(200, 55, 45, 0.1); color: var(--market-red); }
+.tag-warn { background: rgba(183, 121, 31, 0.1); color: var(--market-yellow); }
 .tag-info { background: var(--accent-blue-dim); color: var(--accent-blue); }
 
 .ins-title { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.4; }

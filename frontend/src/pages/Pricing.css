@@ -40,13 +40,13 @@
 .plan-card:hover { border-color: var(--border-strong); }
 
 .plan-card.featured {
-    border-color: rgba(16, 227, 154, 0.35);
+    border-color: rgba(29, 107, 71, 0.35);
     background:
-        radial-gradient(420px 220px at 50% 0%, rgba(16, 227, 154, 0.1), transparent 70%),
+        radial-gradient(420px 220px at 50% 0%, rgba(29, 107, 71, 0.1), transparent 70%),
         var(--bg-surface);
     box-shadow: var(--glow-green);
 }
-.plan-card.current { border-color: rgba(79, 140, 255, 0.4); }
+.plan-card.current { border-color: rgba(47, 90, 168, 0.4); }
 
 .plan-badge {
     position: absolute;
@@ -57,13 +57,13 @@
     font-size: 12px;
     font-weight: 550;
     color: var(--text-muted);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(20, 20, 15, 0.045);
     border: 1px solid var(--border-strong);
 }
 .plan-card.featured .plan-badge {
     color: var(--accent-green);
     background: var(--accent-green-dim);
-    border-color: rgba(16, 227, 154, 0.3);
+    border-color: rgba(29, 107, 71, 0.3);
 }
 
 .plan-header { margin-bottom: 24px; }

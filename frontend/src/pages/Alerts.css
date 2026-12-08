@@ -63,7 +63,7 @@
     font-size: 12px;
     font-weight: 500;
     color: var(--text-muted);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(20, 20, 15, 0.045);
     border: 1px solid var(--border-subtle);
 }
 
@@ -94,7 +94,7 @@
     color: var(--text-muted);
     transition: color 0.15s ease, background 0.15s ease;
 }
-.rule-delete:hover { color: var(--market-red); background: rgba(255, 92, 108, 0.08); }
+.rule-delete:hover { color: var(--market-red); background: rgba(200, 55, 45, 0.08); }
 
 .add-rule-form {
     display: flex;

@@ -152,7 +152,7 @@ const StockDetails = () => {
             const ctx = chartRef.current.getContext('2d');
             if (!ctx) return;
             const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-            const color = stock?.change >= 0 ? '16, 227, 154' : '255, 92, 108';
+            const color = stock?.change >= 0 ? '18, 128, 74' : '200, 55, 45';
             gradient.addColorStop(0, `rgba(${color}, 0.2)`);
             gradient.addColorStop(1, `rgba(${color}, 0)`);
 
@@ -186,10 +186,10 @@ const StockDetails = () => {
                         tooltip: {
                             mode: 'index',
                             intersect: false,
-                            backgroundColor: '#11141b',
-                            titleColor: '#9097a6',
-                            bodyColor: '#eef0f4',
-                            borderColor: 'rgba(255,255,255,0.12)',
+                            backgroundColor: '#141412',
+                            titleColor: '#bdb7aa',
+                            bodyColor: '#f6f4ee',
+                            borderColor: 'rgba(20,20,15,0.2)',
                             cornerRadius: 10,
                             borderWidth: 1,
                             padding: 12,
@@ -207,13 +207,13 @@ const StockDetails = () => {
                         x: {
                             display: true,
                             grid: { display: false },
-                            ticks: { color: '#5d6372', maxRotation: 0, autoSkip: true, maxTicksLimit: 6 }
+                            ticks: { color: '#9a958a', maxRotation: 0, autoSkip: true, maxTicksLimit: 6 }
                         },
                         y: {
                             display: true,
                             position: 'left',
-                            grid: { color: 'rgba(255,255,255,0.05)' },
-                            ticks: { color: '#5d6372', callback: (val) => `$${val}` }
+                            grid: { color: 'rgba(20,20,15,0.06)' },
+                            ticks: { color: '#9a958a', callback: (val) => `$${val}` }
                         },
                         yRSI: {
                             display: indicators.rsi,
@@ -221,8 +221,8 @@ const StockDetails = () => {
                             min: 0,
                             max: 100,
                             grid: { display: false },
-                            ticks: { color: '#5d6372' },
-                            title: { display: true, text: 'RSI', color: '#5d6372' }
+                            ticks: { color: '#9a958a' },
+                            title: { display: true, text: 'RSI', color: '#9a958a' }
                         }
                     },
                     interaction: {
@@ -237,7 +237,7 @@ const StockDetails = () => {
                 chartInstance.current.data.datasets.push({
                     label: 'SMA (20)',
                     data: smaData,
-                    borderColor: 'rgba(79, 140, 255, 0.85)',
+                    borderColor: 'rgba(47, 90, 168, 0.85)',
                     borderWidth: 1.5,
                     borderDash: [5, 5],
                     pointRadius: 0,
@@ -251,7 +251,7 @@ const StockDetails = () => {
                 chartInstance.current.data.datasets.push({
                     label: 'RSI',
                     data: rsiData,
-                    borderColor: '#9b87ff',
+                    borderColor: '#e8590c',
                     borderWidth: 1.5,
                     pointRadius: 0,
                     fill: false,

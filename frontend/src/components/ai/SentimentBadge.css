@@ -12,19 +12,19 @@
 }
 
 .sentiment-badge.bullish {
-    background: rgba(16, 227, 154, 0.08);
+    background: rgba(29, 107, 71, 0.08);
     color: var(--market-green);
-    border: 1px solid rgba(16, 227, 154, 0.2);
+    border: 1px solid rgba(29, 107, 71, 0.2);
 }
 
 .sentiment-badge.bearish {
-    background: rgba(255, 92, 108, 0.08);
+    background: rgba(200, 55, 45, 0.08);
     color: var(--market-red);
-    border: 1px solid rgba(255, 92, 108, 0.2);
+    border: 1px solid rgba(200, 55, 45, 0.2);
 }
 
 .sentiment-badge.neutral {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(20, 20, 15, 0.036);
     color: var(--text-muted);
     border: 1px solid var(--border-subtle);
 }

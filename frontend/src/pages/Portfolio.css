@@ -80,7 +80,7 @@
     border-radius: 11px;
     font-size: 12.5px;
     font-weight: 600;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+    background: linear-gradient(135deg, rgba(20, 20, 15, 0.081), rgba(20, 20, 15, 0.027));
     border: 1px solid var(--border-subtle);
 }
 .h-meta-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
@@ -111,7 +111,7 @@
 .holding-item:hover .h-del,
 .holding-item:focus-within .h-del,
 .h-del:focus-visible { opacity: 1; }
-.h-del:hover { color: var(--market-red); background: rgba(255, 92, 108, 0.1); }
+.h-del:hover { color: var(--market-red); background: rgba(200, 55, 45, 0.1); }
 
 /* Allocation */
 .allocation-card { position: sticky; top: 88px; padding: 22px; }
@@ -135,17 +135,17 @@
 .alloc-info { display: flex; justify-content: space-between; font-size: 13px; font-variant-numeric: tabular-nums; }
 .alloc-sym { display: inline-flex; align-items: center; gap: 8px; font-weight: 550; color: var(--text-main); }
 .alloc-sym i { width: 8px; height: 8px; border-radius: 3px; }
-.alloc-bar-bg { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.alloc-bar-bg { height: 4px; border-radius: 4px; background: rgba(20, 20, 15, 0.054); overflow: hidden; }
 .alloc-bar-fill { height: 100%; border-radius: 4px; transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 .strategy-card {
     margin-top: 20px;
     padding: 14px 16px;
     border-radius: 12px;
-    border: 1px solid rgba(155, 135, 255, 0.22);
-    background: rgba(155, 135, 255, 0.06);
+    border: 1px solid rgba(232, 89, 12, 0.176);
+    background: rgba(232, 89, 12, 0.048);
 }
-.strat-lbl { font-size: 12px; font-weight: 600; color: #c8bfff; margin-bottom: 4px; }
+.strat-lbl { font-size: 12px; font-weight: 600; color: var(--accent-orange); margin-bottom: 4px; }
 .strat-body { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
 
 /* Responsive */

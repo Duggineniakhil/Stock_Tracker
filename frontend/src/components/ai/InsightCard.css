@@ -8,8 +8,8 @@
     border-radius: var(--radius-card);
     border: 1px solid var(--border-subtle);
     background:
-        radial-gradient(420px 220px at 100% 0%, rgba(155, 135, 255, 0.12), transparent 65%),
-        radial-gradient(360px 200px at 0% 100%, rgba(16, 227, 154, 0.08), transparent 65%),
+        radial-gradient(420px 220px at 100% 0%, rgba(232, 89, 12, 0.096), transparent 65%),
+        radial-gradient(360px 200px at 0% 100%, rgba(29, 107, 71, 0.08), transparent 65%),
         var(--bg-surface);
     box-shadow: var(--shadow-premium);
 }
@@ -29,9 +29,9 @@
     border-radius: 999px;
     font-size: 12px;
     font-weight: 550;
-    color: #c8bfff;
-    background: rgba(155, 135, 255, 0.12);
-    border: 1px solid rgba(155, 135, 255, 0.25);
+    color: var(--accent-orange);
+    background: rgba(232, 89, 12, 0.096);
+    border: 1px solid rgba(232, 89, 12, 0.2);
 }
 
 .ic-refresh {

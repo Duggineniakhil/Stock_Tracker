@@ -45,7 +45,7 @@
     font-weight: 600;
     color: var(--accent-green);
     background: var(--accent-green-dim);
-    border: 1px solid rgba(16, 227, 154, 0.3);
+    border: 1px solid rgba(29, 107, 71, 0.3);
 }
 
 @media (max-width: 768px) {

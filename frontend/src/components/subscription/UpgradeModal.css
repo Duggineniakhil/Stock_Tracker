@@ -7,7 +7,7 @@
     display: grid;
     place-items: center;
     padding: 24px;
-    background: rgba(3, 4, 6, 0.7);
+    background: rgba(20, 20, 15, 0.35);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     animation: modalFade 0.2s ease both;
@@ -22,7 +22,7 @@
     border-radius: 20px;
     border: 1px solid var(--border-strong);
     background:
-        radial-gradient(400px 200px at 50% 0%, rgba(155, 135, 255, 0.12), transparent 70%),
+        radial-gradient(400px 200px at 50% 0%, rgba(232, 89, 12, 0.096), transparent 70%),
         var(--bg-elevated);
     box-shadow: var(--shadow-pop);
     text-align: center;
@@ -53,8 +53,8 @@
     border-radius: 15px;
     font-size: 22px;
     color: #fff;
-    background: linear-gradient(135deg, #10e39a, #9b87ff);
-    box-shadow: 0 12px 36px -8px rgba(155, 135, 255, 0.6);
+    background: linear-gradient(135deg, var(--brand), var(--accent-orange));
+    box-shadow: 0 12px 36px -8px rgba(232, 89, 12, 0.48);
 }
 
 .upgrade-modal h2 { font-size: 22px; letter-spacing: -0.03em; margin-bottom: 8px; }
@@ -69,9 +69,9 @@
     padding: 14px;
     border-radius: 12px;
     border: 1px solid var(--border-subtle);
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(20, 20, 15, 0.018);
 }
-.mini-plan.featured { border-color: rgba(16, 227, 154, 0.35); background: var(--accent-green-dim); }
+.mini-plan.featured { border-color: rgba(29, 107, 71, 0.35); background: var(--accent-green-dim); }
 .plan-name { font-size: 13px; color: var(--text-muted); }
 .featured .plan-name { color: var(--accent-green); }
 .plan-price { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }

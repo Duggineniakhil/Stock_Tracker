@@ -24,10 +24,10 @@
     font-weight: 600;
     color: var(--text-main);
     background:
-        radial-gradient(circle at 30% 20%, rgba(16, 227, 154, 0.25), transparent 60%),
-        linear-gradient(135deg, #1a1f2a, #0c0e13);
+        radial-gradient(circle at 30% 20%, rgba(29, 107, 71, 0.25), transparent 60%),
+        linear-gradient(135deg, #f3f0e8, #ffffff);
     border: 1px solid var(--border-strong);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 10px 30px -10px rgba(20, 20, 15, 0.144);
 }
 .sd-header h1 {
     font-size: clamp(22px, 2.6vw, 30px);
@@ -83,7 +83,7 @@
     padding: 3px;
     gap: 2px;
     border-radius: 9px;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(20, 20, 15, 0.036);
     box-shadow: 0 0 0 1px var(--border-subtle) inset;
 }
 .range-btn {
@@ -97,9 +97,9 @@
 }
 .range-btn:hover { color: var(--text-main); }
 .range-btn.active {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(20, 20, 15, 0.09);
     color: var(--text-main);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 1px 2px rgba(20, 20, 15, 0.072);
 }
 
 .sd-indicators { display: flex; gap: 8px; }
@@ -120,7 +120,7 @@
 }
 .indicator-toggle input { accent-color: var(--accent-green); width: 14px; height: 14px; cursor: pointer; }
 .indicator-toggle:hover { color: var(--text-main); background: var(--bg-hover); }
-.indicator-toggle:has(input:checked) { color: var(--text-main); box-shadow: 0 0 0 1px rgba(16, 227, 154, 0.35) inset; }
+.indicator-toggle:has(input:checked) { color: var(--text-main); box-shadow: 0 0 0 1px rgba(29, 107, 71, 0.35) inset; }
 
 .sd-chart-box { position: relative; height: 420px; }
 .chart-overlay {
@@ -130,7 +130,7 @@
     place-items: center;
     font-size: 14px;
     color: var(--text-muted);
-    background: rgba(12, 14, 19, 0.6);
+    background: rgba(255, 255, 255, 0.92);
     border-radius: 12px;
 }
 

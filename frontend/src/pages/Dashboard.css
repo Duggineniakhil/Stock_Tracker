@@ -26,7 +26,7 @@
 
 .kpi-hero {
     background:
-        radial-gradient(400px 160px at 0% 0%, rgba(16, 227, 154, 0.1), transparent 70%),
+        radial-gradient(400px 160px at 0% 0%, rgba(29, 107, 71, 0.1), transparent 70%),
         var(--bg-surface);
 }
 
@@ -34,11 +34,11 @@
     height: 6px;
     margin-top: 6px;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(20, 20, 15, 0.054);
     overflow: hidden;
 }
 .kpi-meter b { display: block; height: 100%; border-radius: 6px; transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.kpi-meter b.up { background: linear-gradient(90deg, #10e39a, #5ee7ff); }
+.kpi-meter b.up { background: linear-gradient(90deg, var(--brand), #2f5aa8); }
 .kpi-meter b.warning { background: var(--market-yellow); }
 .kpi-meter b.dn { background: var(--market-red); }
 
@@ -68,7 +68,7 @@
     padding: 3px;
     gap: 2px;
     border-radius: 9px;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(20, 20, 15, 0.036);
     box-shadow: 0 0 0 1px var(--border-subtle) inset;
 }
 .seg button {
@@ -82,9 +82,9 @@
 }
 .seg button:hover:not(:disabled) { color: var(--text-main); }
 .seg button.on {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(20, 20, 15, 0.09);
     color: var(--text-main);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 1px 2px rgba(20, 20, 15, 0.072);
 }
 .seg button:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -102,7 +102,7 @@
     transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 .seg-toggle:hover:not(:disabled) { color: var(--text-main); background: var(--bg-hover); }
-.seg-toggle.on { color: var(--text-main); box-shadow: 0 0 0 1px rgba(79, 140, 255, 0.45) inset; background: var(--accent-blue-dim); }
+.seg-toggle.on { color: var(--text-main); box-shadow: 0 0 0 1px rgba(47, 90, 168, 0.45) inset; background: var(--accent-blue-dim); }
 .seg-toggle:disabled { opacity: 0.4; cursor: not-allowed; }
 .seg-dot { width: 8px; height: 2px; border-radius: 2px; background: var(--accent-blue); }
 
@@ -139,7 +139,7 @@
     display: grid;
     place-items: center;
     border-radius: 9px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+    background: linear-gradient(135deg, rgba(20, 20, 15, 0.081), rgba(20, 20, 15, 0.027));
     border: 1px solid var(--border-subtle);
     font-size: 11px;
     font-weight: 600;

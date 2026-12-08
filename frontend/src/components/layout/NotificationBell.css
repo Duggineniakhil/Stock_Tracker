@@ -31,7 +31,7 @@
     top: 4px;
     right: 4px;
     background: var(--accent-green);
-    color: #04150e;
+    color: #ffffff;
     font-size: 10px;
     font-weight: 700;
     min-width: 14px;
@@ -87,17 +87,17 @@
 
 .notif-item {
     padding: var(--sp-16);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(20, 20, 15, 0.045);
     cursor: pointer;
     transition: background 0.2s;
 }
 
 .notif-item:hover {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(20, 20, 15, 0.027);
 }
 
 .notif-item.unread {
-    background: rgba(16, 227, 154, 0.03);
+    background: rgba(29, 107, 71, 0.03);
     box-shadow: inset 2px 0 0 var(--accent-green);
 }
 
@@ -116,10 +116,10 @@
     text-transform: uppercase;
 }
 
-.notif-priority.low { background: rgba(255,255,255,0.08); color: var(--text-muted); }
+.notif-priority.low { background: rgba(20, 20, 15, 0.072); color: var(--text-muted); }
 .notif-priority.medium { background: var(--accent-blue-dim); color: var(--accent-blue); }
-.notif-priority.high { background: rgba(255,192,66,0.12); color: var(--market-yellow); }
-.notif-priority.critical { background: rgba(255,92,108,0.12); color: var(--market-red); }
+.notif-priority.high { background: rgba(183, 121, 31, 0.12); color: var(--market-yellow); }
+.notif-priority.critical { background: rgba(200, 55, 45, 0.12); color: var(--market-red); }
 
 .notif-time {
     font-size: 10px;

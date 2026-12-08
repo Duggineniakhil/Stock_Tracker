@@ -7,7 +7,7 @@ import './Portfolio.css';
 
 Chart.register(...registerables);
 
-const COLORS = ['#10e39a', '#4f8cff', '#9b87ff', '#ffc042', '#ff7a8a', '#5ee7ff', '#f472b6', '#8fa3bf'];
+const COLORS = ['#10e39a', '#4f8cff', '#e8590c', '#ffc042', '#ff7a8a', '#5ee7ff', '#f472b6', '#8fa3bf'];
 const CONCENTRATION_THRESHOLD = 40;
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
@@ -93,7 +93,7 @@ const Portfolio = () => {
                     data: allocation.map(a => a.percentage),
                     backgroundColor: allocation.map((_, i) => COLORS[i % COLORS.length]),
                     borderWidth: 3,
-                    borderColor: '#0c0e13',
+                    borderColor: '#ffffff',
                     borderRadius: 4,
                     hoverOffset: 6
                 }]

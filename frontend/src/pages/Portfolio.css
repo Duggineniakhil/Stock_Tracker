@@ -75,7 +75,7 @@
     transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 .holding-item:hover .h-del, .holding-item:focus-within .h-del, .h-del:focus-visible { opacity: 1; }
-.h-del:hover { color: var(--market-red); background: #fbecea; }
+.h-del:hover { color: var(--market-red); background: var(--danger-bg); }
 
 /* Allocation */
 .allocation-card { position: sticky; top: 88px; padding: 24px; }
@@ -94,7 +94,7 @@
 .alloc-bar-bg { height: 4px; border-radius: 4px; background: var(--bg-sunken); overflow: hidden; }
 .alloc-bar-fill { height: 100%; border-radius: 4px; transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-.strategy-card { margin-top: 22px; padding: 16px 18px; border-radius: 12px; background: var(--bg-ink); color: #f6f4ee; }
+.strategy-card { margin-top: 22px; padding: 16px 18px; border-radius: 12px; background: var(--bg-band); color: #f6f4ee; box-shadow: 0 0 0 1px var(--band-border) inset; }
 .strat-lbl { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #f0b48a; margin-bottom: 6px; }
 .strat-body { font-family: var(--font-display); font-size: 17px; line-height: 1.4; color: #f6f4ee; }
 

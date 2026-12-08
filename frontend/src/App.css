@@ -52,7 +52,7 @@
 /* Scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #d6d1c4; border-radius: 10px; border: 3px solid var(--bg-site); }
-::-webkit-scrollbar-thumb:hover { background: #bfb9ab; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 10px; border: 3px solid var(--bg-site); }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
 
-::selection { background: #f3d9c4; color: var(--text-main); }
+::selection { background: var(--selection); color: var(--text-main); }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import ThemeToggle from '../../components/ui/ThemeToggle';
 import Logo from '../../components/layout/Logo';
 import AuthShowcase from './AuthShowcase';
 import './auth.css';
@@ -61,9 +62,12 @@ const Register = () => {
 
                 <div className="auth-card">
                     <div className="auth-header">
-                        <Link to="/" className="auth-card-logo" aria-label="Quotra home">
-                            <Logo size={28} />
-                        </Link>
+                        <div className="auth-top">
+                            <Link to="/" className="auth-card-logo" aria-label="Quotra home">
+                                <Logo size={28} />
+                            </Link>
+                            <ThemeToggle />
+                        </div>
                         <h1>Create your account</h1>
                         <p>Free forever. No credit card required.</p>
                     </div>

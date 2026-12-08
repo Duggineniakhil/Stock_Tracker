@@ -20,10 +20,10 @@
 .ins-card:hover { border-color: var(--border-strong); }
 
 .ins-tag { width: fit-content; padding: 3px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-.tag-bull { background: #e5f2ea; color: var(--market-green); }
-.tag-bear { background: #f9e7e4; color: var(--market-red); }
-.tag-warn { background: #f7eedc; color: var(--market-yellow); }
-.tag-info { background: #e8edf7; color: var(--accent-blue); }
+.tag-bull { background: var(--tint-up); color: var(--market-green); }
+.tag-bear { background: var(--tint-dn); color: var(--market-red); }
+.tag-warn { background: var(--tint-warn); color: var(--market-yellow); }
+.tag-info { background: var(--tint-info); color: var(--accent-blue); }
 
 .ins-title { font-family: var(--font-display); font-size: 24px; font-weight: 400; letter-spacing: -0.015em; line-height: 1.2; }
 .ins-body { font-size: 14px; color: var(--text-muted); line-height: 1.65; }

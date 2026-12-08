@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Logo from '../components/layout/Logo';
+import ThemeToggle from '../components/ui/ThemeToggle';
 import { IconArrowRight, IconBell, IconCheck, IconPlus } from '../components/ui/Icons';
 import './Landing.css';
 
@@ -53,10 +54,10 @@ const FAQS = [
 
 /* ─────────────── Product visuals (real UI, rendered in code) ─────────────── */
 
-const Spark = ({ d, color = '#12804a', fill = true }: { d: string; color?: string; fill?: boolean }) => (
+const Spark = ({ d, color = 'var(--market-green)', fill = true }: { d: string; color?: string; fill?: boolean }) => (
     <svg viewBox="0 0 300 90" preserveAspectRatio="none" className="lp-spark">
-        {fill && <path d={`${d} L300 90 L0 90Z`} fill={color} opacity="0.07" />}
-        <path d={d} fill="none" stroke={color} strokeWidth="1.8" />
+        {fill && <path d={`${d} L300 90 L0 90Z`} style={{ fill: color }} opacity="0.07" />}
+        <path d={d} fill="none" style={{ stroke: color }} strokeWidth="1.8" />
     </svg>
 );
 
@@ -152,6 +153,7 @@ const Landing = () => {
                         <a href="#faq">FAQ</a>
                     </nav>
                     <div className="lp-nav-cta">
+                        <ThemeToggle />
                         {user ? (
                             <Link to="/dashboard" className="btn btn-primary btn-sm">Dashboard</Link>
                         ) : (

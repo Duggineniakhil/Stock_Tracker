@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Chart, registerables } from 'chart.js';
 import { fetchStockHistory } from '../services/api';
+import { useTheme } from '../context/ThemeContext';
+import { chartTheme } from '../utils/chartTheme';
 
 Chart.register(...registerables);
 
@@ -16,7 +18,8 @@ interface SparklineProps {
     colorDown?: string;
 }
 
-const Sparkline = ({ symbol, trend, colorUp = '#12804a', colorDown = '#c8372d' }: SparklineProps) => {
+const Sparkline = ({ symbol, trend, colorUp, colorDown }: SparklineProps) => {
+    const { theme } = useTheme();
     const chartRef = useRef<HTMLCanvasElement | null>(null);
     const chartInstance = useRef<Chart | null>(null);
     const [history, setHistory] = useState<PricePoint[]>([]);
@@ -53,7 +56,8 @@ const Sparkline = ({ symbol, trend, colorUp = '#12804a', colorDown = '#c8372d' }
             const isTrendPositive = history.length > 1
                 ? history[history.length - 1].price >= history[0].price
                 : trend === 'up';
-            const color = isTrendPositive ? colorUp : colorDown;
+            const ct = chartTheme(theme);
+            const color = isTrendPositive ? (colorUp ?? `rgb(${ct.up})`) : (colorDown ?? `rgb(${ct.down})`);
 
             chartInstance.current = new Chart(ctx, {
                 type: 'line',
@@ -95,7 +99,7 @@ const Sparkline = ({ symbol, trend, colorUp = '#12804a', colorDown = '#c8372d' }
                 chartInstance.current = null;
             }
         };
-    }, [history, loading, trend, colorUp, colorDown]);
+    }, [history, loading, trend, colorUp, colorDown, theme]);
 
     return (
         <div style={{ width: '100%', height: '100%', position: 'relative' }}>

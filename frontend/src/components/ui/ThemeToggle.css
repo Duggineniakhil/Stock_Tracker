@@ -1,0 +1,13 @@
+.theme-toggle {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--text-muted);
+    transition: color 0.15s ease, background 0.15s ease;
+}
+.theme-toggle:hover { color: var(--text-main); background: var(--bg-hover); }
+.theme-toggle svg { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.theme-toggle:hover svg { transform: rotate(-18deg); }

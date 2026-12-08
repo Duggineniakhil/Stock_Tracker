@@ -26,7 +26,7 @@ const AuthShowcase = ({ variant }: AuthShowcaseProps) => {
                 <p>{copy.note}</p>
             </div>
 
-            <div className="auth-mock">
+            <div className="auth-mock" data-theme="light">
                 <div className="auth-mock-card">
                     <div className="auth-mock-head">
                         <span>Portfolio value</span>

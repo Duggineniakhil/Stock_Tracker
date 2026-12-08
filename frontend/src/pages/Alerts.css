@@ -40,11 +40,11 @@
 .rule-details { font-family: var(--font-display); font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; color: var(--text-main); }
 .rule-details .muted { color: var(--text-muted); }
 .rule-condition { font-style: italic; }
-.rule-value { font-family: var(--font-mono); font-size: 17px; color: var(--text-main); background: #fdeee4; padding: 1px 6px; border-radius: 4px; }
+.rule-value { font-family: var(--font-mono); font-size: 17px; color: var(--text-main); background: var(--tint-orange); padding: 1px 6px; border-radius: 4px; }
 
 .rule-actions { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
 .rule-delete { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--text-muted); transition: color 0.15s ease, background 0.15s ease; }
-.rule-delete:hover { color: var(--market-red); background: #fbecea; }
+.rule-delete:hover { color: var(--market-red); background: var(--danger-bg); }
 
 .add-rule-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
 .add-rule-form .input-group { flex: 1 1 160px; }

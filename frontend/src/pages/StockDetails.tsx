@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { fetchStockData, fetchStockHistory, addToWatchlist, fetchWatchlist } from '../services/api';
 import SentimentBadge from '../components/ai/SentimentBadge';
+import { useTheme } from '../context/ThemeContext';
+import { chartTheme } from '../utils/chartTheme';
 import { Chart, registerables } from 'chart.js';
 import './StockDetails.css';
 
@@ -28,6 +30,7 @@ const formatPrice = (value?: number) =>
 
 const StockDetails = () => {
     const { symbol } = useParams();
+    const { theme } = useTheme();
     const [stock, setStock] = useState<any | null>(null);
     const [history, setHistory] = useState<any[]>([]);
     const [range, setRange] = useState('1mo');
@@ -152,7 +155,8 @@ const StockDetails = () => {
             const ctx = chartRef.current.getContext('2d');
             if (!ctx) return;
             const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-            const color = stock?.change >= 0 ? '18, 128, 74' : '200, 55, 45';
+            const ct = chartTheme(theme);
+            const color = stock?.change >= 0 ? ct.up : ct.down;
             gradient.addColorStop(0, `rgba(${color}, 0.2)`);
             gradient.addColorStop(1, `rgba(${color}, 0)`);
 
@@ -186,10 +190,10 @@ const StockDetails = () => {
                         tooltip: {
                             mode: 'index',
                             intersect: false,
-                            backgroundColor: '#141412',
-                            titleColor: '#bdb7aa',
-                            bodyColor: '#f6f4ee',
-                            borderColor: 'rgba(20,20,15,0.2)',
+                            backgroundColor: ct.tooltipBg,
+                            titleColor: ct.tooltipTitle,
+                            bodyColor: ct.tooltipBody,
+                            borderColor: ct.tooltipBorder,
                             cornerRadius: 10,
                             borderWidth: 1,
                             padding: 12,
@@ -207,13 +211,13 @@ const StockDetails = () => {
                         x: {
                             display: true,
                             grid: { display: false },
-                            ticks: { color: '#9a958a', maxRotation: 0, autoSkip: true, maxTicksLimit: 6 }
+                            ticks: { color: ct.tick, maxRotation: 0, autoSkip: true, maxTicksLimit: 6 }
                         },
                         y: {
                             display: true,
                             position: 'left',
-                            grid: { color: 'rgba(20,20,15,0.06)' },
-                            ticks: { color: '#9a958a', callback: (val) => `$${val}` }
+                            grid: { color: ct.grid },
+                            ticks: { color: ct.tick, callback: (val) => `$${val}` }
                         },
                         yRSI: {
                             display: indicators.rsi,
@@ -221,8 +225,8 @@ const StockDetails = () => {
                             min: 0,
                             max: 100,
                             grid: { display: false },
-                            ticks: { color: '#9a958a' },
-                            title: { display: true, text: 'RSI', color: '#9a958a' }
+                            ticks: { color: ct.tick },
+                            title: { display: true, text: 'RSI', color: ct.tick }
                         }
                     },
                     interaction: {
@@ -237,7 +241,7 @@ const StockDetails = () => {
                 chartInstance.current.data.datasets.push({
                     label: 'SMA (20)',
                     data: smaData,
-                    borderColor: 'rgba(47, 90, 168, 0.85)',
+                    borderColor: ct.benchmark,
                     borderWidth: 1.5,
                     borderDash: [5, 5],
                     pointRadius: 0,
@@ -251,7 +255,7 @@ const StockDetails = () => {
                 chartInstance.current.data.datasets.push({
                     label: 'RSI',
                     data: rsiData,
-                    borderColor: '#e8590c',
+                    borderColor: ct.accent,
                     borderWidth: 1.5,
                     pointRadius: 0,
                     fill: false,
@@ -261,7 +265,7 @@ const StockDetails = () => {
 
             chartInstance.current.update();
         }
-    }, [history, chartLoading, stock, indicators, range, loading]);
+    }, [history, chartLoading, stock, indicators, range, loading, theme]);
 
     const handleRangeChange = (r: string) => {
         setRange(r);

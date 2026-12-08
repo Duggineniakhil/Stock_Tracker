@@ -30,7 +30,7 @@
     padding: 3px 8px;
     border-radius: 0 0 4px 4px;
     background: var(--bg-ink);
-    color: #f6f4ee;
+    color: var(--on-ink);
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.08em;

@@ -21,7 +21,8 @@
   animation: fadeInUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.auth-card-logo { display: inline-flex; margin-bottom: 48px; }
+.auth-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+.auth-card-logo { display: inline-flex; }
 
 .auth-header { margin-bottom: 28px; }
 .auth-header h1 {
@@ -49,7 +50,7 @@
 }
 
 .google-btn { background: var(--bg-surface); color: var(--text-main); box-shadow: 0 0 0 1px var(--border-strong) inset; }
-.google-btn:hover:not(:disabled) { background: var(--bg-surface-alt); box-shadow: 0 0 0 1px #c3bdae inset; }
+.google-btn:hover:not(:disabled) { background: var(--bg-surface-alt); box-shadow: 0 0 0 1px var(--border-hover) inset; }
 .google-btn svg { width: 18px; height: 18px; }
 .google-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
@@ -68,13 +69,13 @@
 
 .auth-form { display: flex; flex-direction: column; gap: 16px; }
 
-.auth-submit { margin-top: 6px; background: var(--bg-ink); color: #fff; }
-.auth-submit:hover:not(:disabled) { background: #2b2a26; }
+.auth-submit { margin-top: 6px; background: var(--bg-ink); color: var(--on-ink); }
+.auth-submit:hover:not(:disabled) { background: var(--bg-ink-hover); }
 .auth-submit:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .auth-error, .auth-success { padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 500; }
-.auth-error { background: #fbecea; color: var(--market-red); border: 1px solid #f0cdc8; }
-.auth-success { background: #e9f3ec; color: var(--market-green); border: 1px solid #cfe3d6; }
+.auth-error { background: var(--danger-bg); color: var(--market-red); border: 1px solid var(--danger-border); }
+.auth-success { background: var(--success-bg); color: var(--market-green); border: 1px solid var(--success-border); }
 
 .pw-hints { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 2px; }
 .pw-hints span { font-size: 12.5px; transition: color 0.2s ease; }
@@ -99,8 +100,9 @@
   margin: 12px;
   padding: 56px;
   border-radius: 22px;
-  background: var(--bg-ink);
+  background: var(--bg-band);
   color: #f6f4ee;
+  box-shadow: 0 0 0 1px var(--band-border) inset;
 }
 .auth-visual::after {
   content: '';

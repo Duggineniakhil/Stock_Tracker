@@ -27,7 +27,7 @@
 
 .p-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
 .p-badge.pro { background: var(--brand-tint); color: var(--brand); }
-.p-badge.student { background: #e8edf7; color: var(--accent-blue); }
+.p-badge.student { background: var(--tint-info); color: var(--accent-blue); }
 .p-badge.free { background: var(--bg-sunken); color: var(--text-muted); }
 
 .small-link { font-size: 13px; font-weight: 500; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }

@@ -3,11 +3,12 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchPortfolio, fetchPortfolioAllocation, addHolding, deleteHolding, exportPortfolioCSV } from '../services/api';
 import { Chart, registerables } from 'chart.js';
 import { IconTrash } from '../components/ui/Icons';
+import { useTheme } from '../context/ThemeContext';
+import { chartTheme } from '../utils/chartTheme';
 import './Portfolio.css';
 
 Chart.register(...registerables);
 
-const COLORS = ['#1d6b47', '#141412', '#e8590c', '#2f5aa8', '#b7791f', '#7a4e8c', '#8aa89a', '#bdb7aa'];
 const CONCENTRATION_THRESHOLD = 40;
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
@@ -31,6 +32,8 @@ const getStrategyTip = (allocation: any[]) => {
 };
 
 const Portfolio = () => {
+    const { theme } = useTheme();
+    const COLORS = chartTheme(theme).palette;
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
     const [holdings, setHoldings] = useState<any[]>([]);
@@ -93,7 +96,7 @@ const Portfolio = () => {
                     data: allocation.map(a => a.percentage),
                     backgroundColor: allocation.map((_, i) => COLORS[i % COLORS.length]),
                     borderWidth: 3,
-                    borderColor: '#ffffff',
+                    borderColor: chartTheme(theme).doughnutBorder,
                     borderRadius: 4,
                     hoverOffset: 6
                 }]
@@ -107,7 +110,7 @@ const Portfolio = () => {
                 maintainAspectRatio: false
             }
         });
-    }, [allocation, loading]);
+    }, [allocation, loading, theme]);
 
     const handleAdd = async (e: React.FormEvent) => {
         e.preventDefault();

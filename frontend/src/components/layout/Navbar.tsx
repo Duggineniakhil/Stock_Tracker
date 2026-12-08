@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import NotificationBell from './NotificationBell';
 import Logo from './Logo';
+import ThemeToggle from '../ui/ThemeToggle';
 import './Navbar.css';
 
 const APP_LINKS = [
@@ -86,6 +87,7 @@ const Navbar = () => {
                 </ul>
 
                 <div className="nav-actions">
+                    <ThemeToggle />
                     {user ? (
                         <>
                             <NotificationBell />

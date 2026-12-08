@@ -7,7 +7,7 @@
     display: grid;
     place-items: center;
     padding: 24px;
-    background: rgba(20, 20, 15, 0.4);
+    background: var(--scrim);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     animation: modalFade 0.2s ease both;
@@ -21,6 +21,7 @@
     padding: 36px 32px 28px;
     border-radius: 20px;
     background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     box-shadow: 0 40px 80px -20px rgba(20, 20, 15, 0.4);
     text-align: left;
     animation: modalIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;

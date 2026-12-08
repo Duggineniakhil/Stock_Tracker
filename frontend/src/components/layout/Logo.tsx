@@ -6,13 +6,13 @@ interface LogoProps {
 
 /** Quotra brand: an ink tile with a single rising stroke, plus a serif wordmark. */
 const Logo = ({ size = 26, showText = true, inverted = false }: LogoProps) => {
-    const tile = inverted ? '#f6f4ee' : '#141412';
-    const stroke = inverted ? '#141412' : '#f6f4ee';
+    const tile = inverted ? '#f6f4ee' : 'var(--bg-ink)';
+    const stroke = inverted ? '#141412' : 'var(--on-ink)';
     return (
         <span className="brand" style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
             <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect width="32" height="32" rx="8" fill={tile} />
-                <path d="M8 21l5-5 4 4 7-8" stroke={stroke} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                <rect width="32" height="32" rx="8" style={{ fill: tile }} />
+                <path d="M8 21l5-5 4 4 7-8" style={{ stroke }} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                 <circle cx="24" cy="12" r="2.4" fill="#e8590c" />
             </svg>
             {showText && (

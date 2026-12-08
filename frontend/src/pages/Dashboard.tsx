@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchPortfolioSummary, fetchPortfolio, fetchPortfolioHistory, fetchStockHistory, fetchPortfolioHealth } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
+import { chartTheme } from '../utils/chartTheme';
 import InsightCard from '../components/ai/InsightCard';
 import { Chart, registerables } from 'chart.js';
 import './Dashboard.css';
@@ -26,6 +28,7 @@ const Dashboard = () => {
     const chartRef = useRef<HTMLCanvasElement | null>(null);
     const [benchmarkData, setBenchmarkData] = useState<any[]>([]);
     const [showBenchmark, setShowBenchmark] = useState(false);
+    const { theme } = useTheme();
 
     const loadHistory = async (newRange: string) => {
         setChartLoading(true);
@@ -95,7 +98,8 @@ const Dashboard = () => {
 
             // Determine if overall history trend is positive
             const isTrendPositive = history.length > 1 ? history[history.length - 1].value >= history[0].value : true;
-            const color = isTrendPositive ? '18, 128, 74' : '200, 55, 45';
+            const ct = chartTheme(theme);
+            const color = isTrendPositive ? ct.up : ct.down;
 
             gradient.addColorStop(0, `rgba(${color}, 0.1)`);
             gradient.addColorStop(1, `rgba(${color}, 0)`);
@@ -117,7 +121,7 @@ const Dashboard = () => {
                         pointRadius: 0,
                         pointHoverRadius: 5,
                         pointHoverBackgroundColor: `rgb(${color})`,
-                        pointHoverBorderColor: '#ffffff',
+                        pointHoverBorderColor: ct.pointBorder,
                         pointHoverBorderWidth: 2,
                         borderWidth: 2,
                         yAxisID: 'y'
@@ -131,10 +135,10 @@ const Dashboard = () => {
                         tooltip: {
                             mode: 'index',
                             intersect: false,
-                            backgroundColor: '#141412',
-                            titleColor: '#bdb7aa',
-                            bodyColor: '#f6f4ee',
-                            borderColor: 'rgba(20,20,15,0.2)',
+                            backgroundColor: ct.tooltipBg,
+                            titleColor: ct.tooltipTitle,
+                            bodyColor: ct.tooltipBody,
+                            borderColor: ct.tooltipBorder,
                             borderWidth: 1,
                             cornerRadius: 10,
                             padding: 12,
@@ -155,13 +159,13 @@ const Dashboard = () => {
                         x: {
                             grid: { display: false },
                             border: { display: false },
-                            ticks: { color: '#9a958a', maxTicksLimit: 6, maxRotation: 0, font: CHART_FONT }
+                            ticks: { color: ct.tick, maxTicksLimit: 6, maxRotation: 0, font: CHART_FONT }
                         },
                         y: {
                             position: 'right',
-                            grid: { color: 'rgba(20,20,15,0.06)' },
+                            grid: { color: ct.grid },
                             border: { display: false },
-                            ticks: { color: '#9a958a', maxTicksLimit: 5, font: CHART_FONT }
+                            ticks: { color: ct.tick, maxTicksLimit: 5, font: CHART_FONT }
                         }
                     },
                     interaction: {
@@ -192,7 +196,7 @@ const Dashboard = () => {
                     {
                         label: 'S&P 500 Benchmark',
                         data: bNorm,
-                        borderColor: 'rgba(47, 90, 168, 0.85)',
+                        borderColor: ct.benchmark,
                         borderDash: [4, 4],
                         borderWidth: 1.5,
                         tension: 0.35,
@@ -207,7 +211,7 @@ const Dashboard = () => {
 
             chartInstance.current.update();
         }
-    }, [history, chartLoading, range, showBenchmark, benchmarkData]);
+    }, [history, chartLoading, range, showBenchmark, benchmarkData, theme]);
 
     const handleRangeChange = (r: string) => {
         setRange(r);

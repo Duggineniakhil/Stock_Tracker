@@ -16,10 +16,10 @@ const UpgradeModal = ({ isOpen, onClose, featureName, requiredPlan = 'Student' }
 
     return (
         <div className="modal-overlay">
-            <div className="upgrade-modal reveal">
-                <button className="close-btn" onClick={onClose}>&times;</button>
-                <div className="modal-icon">🔒</div>
-                <h2 className="syne">Unlock {featureName}</h2>
+            <div className="upgrade-modal" role="dialog" aria-modal="true">
+                <button className="close-btn" onClick={onClose} aria-label="Close">&times;</button>
+                <div className="modal-icon" aria-hidden="true">✦</div>
+                <h2>Unlock {featureName}</h2>
                 <p className="small-text">
                     This is a premium feature available on our <strong>{requiredPlan}</strong> and <strong>Pro</strong> plans.
                     Upgrade your account to get full access to AI insights, automated reports, and more.
@@ -41,10 +41,10 @@ const UpgradeModal = ({ isOpen, onClose, featureName, requiredPlan = 'Student' }
                         onClose();
                         navigate('/pricing');
                     }}>
-                        View Pricing Plans
+                        View plans
                     </button>
                     <button className="btn btn-secondary full-width" onClick={onClose}>
-                        Maybe Later
+                        Maybe later
                     </button>
                 </div>
             </div>

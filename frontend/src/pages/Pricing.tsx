@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { updatePlan } from '../services/api';
+import { IconCheck } from '../components/ui/Icons';
 import './Pricing.css';
 
 const Pricing = () => {
@@ -39,7 +40,7 @@ const Pricing = () => {
             buttonText: 'Upgrade to Student',
             current: user?.plan === 'student',
             featured: false,
-            badge: '🎓 Most Popular'
+            badge: 'Most popular'
         },
         {
             name: 'Pro',
@@ -56,7 +57,7 @@ const Pricing = () => {
             buttonText: 'Upgrade to Pro',
             current: user?.plan === 'pro',
             featured: true,
-            badge: '⚡ Maximum Power'
+            badge: 'Best value'
         }
     ];
 
@@ -90,10 +91,10 @@ const Pricing = () => {
 
     return (
         <div className="pricing-page">
-            <header className="pricing-header reveal">
-                <div className="hbadge"><span className="ldot"></span> Transparent Pricing</div>
-                <h1 className="syne">Choose your plan.</h1>
-                <p className="small-text">Flexible options for every type of investor.</p>
+            <header className="pricing-header">
+                <span className="eyebrow">Plans &amp; billing</span>
+                <h1>Pick the plan that fits how you invest</h1>
+                <p>Start free and upgrade any time. Switch or downgrade whenever you like.</p>
             </header>
 
             {message && <div className={`alert-banner ${message.type}`} role="status">{message.text}</div>}
@@ -103,7 +104,7 @@ const Pricing = () => {
                     <div key={idx} className={`plan-card ${plan.featured ? 'featured' : ''} ${plan.current ? 'current' : ''} reveal`}>
                         {plan.badge && <div className="plan-badge">{plan.badge}</div>}
                         <div className="plan-header">
-                            <h3 className="syne">{plan.name}</h3>
+                            <h3>{plan.name}</h3>
                             <div className="plan-price-box">
                                 <span className="price-val">{plan.price}</span>
                                 {plan.period && <span className="price-period">{plan.period}</span>}
@@ -113,7 +114,7 @@ const Pricing = () => {
                         <ul className="plan-features">
                             {plan.features.map((feature, fIdx) => (
                                 <li key={fIdx}>
-                                    <span className="check">✓</span> {feature}
+                                    <span className="check"><IconCheck size={14} /></span> {feature}
                                 </li>
                             ))}
                         </ul>
@@ -126,7 +127,7 @@ const Pricing = () => {
                             {processingPlan === plan.slug
                                 ? 'Processing...'
                                 : plan.current
-                                    ? 'Your Current Plan'
+                                    ? 'Current plan'
                                     : isDowngrade(plan.slug) ? `Switch to ${plan.name}` : plan.buttonText}
                         </button>
                     </div>
@@ -134,7 +135,7 @@ const Pricing = () => {
             </div>
 
             <footer className="pricing-footer reveal">
-                <p className="small-text muted">All plans include standard Quotra security and privacy features.</p>
+                <p className="small-text muted">All plans include encrypted data, no brokerage credentials stored, and cancel-anytime billing. This is a demo — no payment is charged.</p>
             </footer>
         </div>
     );

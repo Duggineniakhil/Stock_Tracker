@@ -1,101 +1,80 @@
+/* ═══════════════ Upgrade modal ═══════════════ */
+
 .modal-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,0.85);
-    backdrop-filter: blur(8px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2000;
+    inset: 0;
+    z-index: 3000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(3, 4, 6, 0.7);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: modalFade 0.2s ease both;
 }
+@keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
 
 .upgrade-modal {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: 3rem 2rem;
-    max-width: 450px;
-    width: 90%;
-    text-align: center;
     position: relative;
-    box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    border-radius: 20px;
+    border: 1px solid var(--border-strong);
+    background:
+        radial-gradient(400px 200px at 50% 0%, rgba(155, 135, 255, 0.12), transparent 70%),
+        var(--bg-elevated);
+    box-shadow: var(--shadow-pop);
+    text-align: center;
+    animation: aiModalIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+@keyframes aiModalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
 
 .close-btn {
     position: absolute;
-    top: 1rem;
-    right: 1.5rem;
-    background: none;
-    border: none;
-    color: #555;
-    font-size: 2rem;
-    cursor: pointer;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 20px;
+    color: var(--text-muted);
 }
+.close-btn:hover { color: var(--text-main); background: var(--bg-hover); }
 
 .modal-icon {
-    font-size: 3rem;
-    margin-bottom: 1.5rem;
-}
-
-.upgrade-modal h2 {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    color: #fff;
-}
-
-.upgrade-modal p {
-    margin-bottom: 2rem;
-    line-height: 1.6;
-}
-
-.plan-comparison-mini {
+    width: 52px;
+    height: 52px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 2rem;
-}
-
-.mini-plan {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--border-color);
-    padding: 1rem;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-}
-
-.mini-plan.featured {
-    border-color: var(--accent-green);
-    background: rgba(0,255,140,0.05);
-}
-
-.plan-name {
-    font-weight: 800;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    color: #aaa;
-    margin-bottom: 0.25rem;
-}
-
-.featured .plan-name {
-    color: var(--accent-green);
-}
-
-.plan-price {
-    font-family: var(--font-site);
-    font-weight: 800;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 15px;
+    font-size: 22px;
     color: #fff;
+    background: linear-gradient(135deg, #10e39a, #9b87ff);
+    box-shadow: 0 12px 36px -8px rgba(155, 135, 255, 0.6);
 }
 
-.modal-actions {
+.upgrade-modal h2 { font-size: 22px; letter-spacing: -0.03em; margin-bottom: 8px; }
+.upgrade-modal p { font-size: 14px; color: var(--text-muted); margin-bottom: 22px; }
+.upgrade-modal p strong { color: var(--text-main); }
+
+.plan-comparison-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+.mini-plan {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 2px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.02);
 }
+.mini-plan.featured { border-color: rgba(16, 227, 154, 0.35); background: var(--accent-green-dim); }
+.plan-name { font-size: 13px; color: var(--text-muted); }
+.featured .plan-name { color: var(--accent-green); }
+.plan-price { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 
-.full-width {
-    width: 100%;
-}
+.modal-actions { display: flex; flex-direction: column; gap: 8px; }
+.full-width { width: 100%; }

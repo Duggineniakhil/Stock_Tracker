@@ -47,33 +47,36 @@ const Admin = () => {
 
     return (
         <div className="admin-page">
-            <header className="admin-header reveal">
-                <div className="hbadge"><span className="ldot"></span> Command Center</div>
-                <h1 className="syne">Platform Admin.</h1>
+            <header className="page-head">
+                <div>
+                    <span className="eyebrow">Command center</span>
+                    <h1>Admin</h1>
+                    <p>Platform health, subscribers and the newest accounts.</p>
+                </div>
             </header>
 
             <div className="stats-grid">
                 <div className="stat-card reveal">
                     <div className="stat-val">{stats.totalUsers}</div>
-                    <div className="stat-label">Total Users</div>
+                    <div className="stat-label">Total users</div>
                 </div>
                 <div className="stat-card reveal">
                     <div className="stat-val">{stats.activeAlerts}</div>
-                    <div className="stat-label">Active Alerts</div>
+                    <div className="stat-label">Active alerts</div>
                 </div>
                 <div className="stat-card reveal">
                     <div className="stat-val">{stats.totalHoldings}</div>
-                    <div className="stat-label">Total Holdings</div>
+                    <div className="stat-label">Total holdings</div>
                 </div>
                 <div className="stat-card reveal highlight">
                     <div className="stat-val">{paidCount}</div>
-                    <div className="stat-label">Paid Subscribers</div>
+                    <div className="stat-label">Paid subscribers</div>
                 </div>
             </div>
 
             <div className="admin-content reveal">
                 <div className="sec-header">
-                    <h2 className="syne">Recent Users</h2>
+                    <h2 className="card-title">Recent users</h2>
                 </div>
                 <div className="table-container">
                     <table className="admin-table">

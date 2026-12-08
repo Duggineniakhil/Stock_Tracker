@@ -1,46 +1,54 @@
-.settings-page {
-    padding-bottom: var(--sp-64);
-}
+/* ═══════════════ Settings ═══════════════ */
 
-.settings-grid {
+.settings-grid { display: flex; flex-direction: column; }
+
+.settings-section {
     display: grid;
-    grid-template-columns: repeat(auto-fit, min-min(300px, 1fr));
-    gap: var(--sp-24);
-    margin-top: var(--sp-32);
+    grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr);
+    gap: 32px;
+    padding: 32px 0;
+    border-top: 1px solid var(--border-subtle);
 }
+.settings-section:first-child { border-top: none; padding-top: 0; }
+
+.settings-intro h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+.settings-intro p { font-size: 14px; color: var(--text-muted); max-width: 280px; }
 
 .settings-form {
     display: flex;
     flex-direction: column;
-    gap: var(--sp-20);
-    margin-top: var(--sp-16);
+    gap: 16px;
 }
+.settings-form .btn { align-self: flex-start; }
+.settings-form .alert-banner { margin: 0; }
 
-.subscription-status {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
+.subscription-status { display: flex; flex-direction: column; }
 .plan-details {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: var(--sp-16);
+    gap: 16px;
     flex-wrap: wrap;
-    gap: var(--sp-16);
 }
-
 .current-plan-label {
-    font-family: var(--font-site);
-    font-weight: 800;
-    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 550;
+    margin-bottom: 4px;
+}
+.plan-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-green);
+    background: var(--accent-green-dim);
+    border: 1px solid rgba(16, 227, 154, 0.3);
 }
 
 @media (max-width: 768px) {
-    .plan-details {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+    .settings-section { grid-template-columns: 1fr; gap: 14px; }
+    .settings-intro p { max-width: none; }
 }

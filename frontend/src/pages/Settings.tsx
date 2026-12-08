@@ -57,17 +57,24 @@ const Settings = () => {
 
     return (
         <div className="settings-page">
-            <header className="reveal">
-                <div className="hbadge"><span className="ldot"></span> Account Control</div>
-                <h1 className="h1">User<br /><span className="g-text">Settings.</span></h1>
+            <header className="page-head">
+                <div>
+                    <span className="eyebrow">Account</span>
+                    <h1>Settings</h1>
+                    <p>Manage your profile, password and subscription.</p>
+                </div>
             </header>
 
             <div className="settings-grid">
-                <div className="card reveal">
-                    <h3 className="syne">Profile Information</h3>
+                <section className="settings-section">
+                    <div className="settings-intro">
+                        <h2>Profile</h2>
+                        <p>Your name and the email address you use to sign in.</p>
+                    </div>
+                    <div className="card">
                     <form onSubmit={handleProfileUpdate} className="settings-form">
                         <div className="input-group">
-                            <label htmlFor="settings-name">Full Name</label>
+                            <label htmlFor="settings-name">Full name</label>
                             <input
                                 id="settings-name"
                                 type="text"
@@ -78,7 +85,7 @@ const Settings = () => {
                             />
                         </div>
                         <div className="input-group">
-                            <label htmlFor="settings-email">Email Address</label>
+                            <label htmlFor="settings-email">Email</label>
                             <input
                                 id="settings-email"
                                 type="email"
@@ -90,16 +97,21 @@ const Settings = () => {
                         </div>
                         {profileMessage && <div className={`alert-banner ${profileMessage.type}`} role="status">{profileMessage.text}</div>}
                         <button type="submit" className="btn btn-primary" disabled={profileSaving || profileUnchanged}>
-                            {profileSaving ? 'Saving...' : 'Save Profile'}
+                            {profileSaving ? 'Saving…' : 'Save changes'}
                         </button>
                     </form>
-                </div>
+                    </div>
+                </section>
 
-                <div className="card reveal">
-                    <h3 className="syne">Security</h3>
+                <section className="settings-section">
+                    <div className="settings-intro">
+                        <h2>Password</h2>
+                        <p>Use a strong password you don't use anywhere else.</p>
+                    </div>
+                    <div className="card">
                     <form onSubmit={handlePasswordChange} className="settings-form">
                         <div className="input-group">
-                            <label htmlFor="settings-current-password">Current Password</label>
+                            <label htmlFor="settings-current-password">Current password</label>
                             <input
                                 id="settings-current-password"
                                 type="password"
@@ -110,7 +122,7 @@ const Settings = () => {
                             />
                         </div>
                         <div className="input-group">
-                            <label htmlFor="settings-new-password">New Password</label>
+                            <label htmlFor="settings-new-password">New password</label>
                             <input
                                 id="settings-new-password"
                                 type="password"
@@ -124,7 +136,7 @@ const Settings = () => {
                             <span id="settings-password-hint" className="input-hint">At least 8 characters, with one uppercase letter and one number.</span>
                         </div>
                         <div className="input-group">
-                            <label htmlFor="settings-confirm-password">Confirm New Password</label>
+                            <label htmlFor="settings-confirm-password">Confirm new password</label>
                             <input
                                 id="settings-confirm-password"
                                 type="password"
@@ -136,21 +148,30 @@ const Settings = () => {
                         </div>
                         {passwordMessage && <div className={`alert-banner ${passwordMessage.type}`} role="status">{passwordMessage.text}</div>}
                         <button type="submit" className="btn btn-secondary" disabled={passwordSaving}>
-                            {passwordSaving ? 'Changing...' : 'Change Password'}
+                            {passwordSaving ? 'Updating…' : 'Update password'}
                         </button>
                     </form>
-                </div>
-
-                <div className="card reveal subscription-status">
-                    <h3 className="syne">Subscription</h3>
-                    <div className="plan-details">
-                        <div className="current-plan-label">Current Plan: <span className="g-text">{user?.plan?.toUpperCase() || 'FREE'}</span></div>
-                        <p className="small-text muted">Compare plans and upgrade to unlock more features.</p>
-                        <Link to="/pricing" className="btn btn-outline">
-                            View Plans
-                        </Link>
                     </div>
-                </div>
+                </section>
+
+                <section className="settings-section">
+                    <div className="settings-intro">
+                        <h2>Subscription</h2>
+                        <p>Your current plan and what's included.</p>
+                    </div>
+                    <div className="card subscription-status">
+                        <div className="plan-details">
+                            <div>
+                                <div className="current-plan-label">
+                                    <span className="plan-pill">{(user?.plan || 'free').replace(/^./, (c: string) => c.toUpperCase())}</span>
+                                    plan
+                                </div>
+                                <p className="small-text">Compare plans and upgrade to unlock more holdings, alerts and AI.</p>
+                            </div>
+                            <Link to="/pricing" className="btn btn-secondary btn-sm">View plans</Link>
+                        </div>
+                    </div>
+                </section>
             </div>
         </div>
     );

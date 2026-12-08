@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { chatWithAI, fetchChatHistory } from '../services/api';
+import { IconArrowUpRight } from '../components/ui/Icons';
 import './AIAdvisor.css';
 
 const AIAdvisor = () => {
@@ -65,19 +66,21 @@ const AIAdvisor = () => {
 
     return (
         <div className="advisor-page">
-            <div className="advisor-header">
-                <div className="advisor-title-box">
-                    <h1 className="syne">AI Advisor</h1>
-                    <p className="small-text">Intelligent market insights powered by Google Gemini</p>
+            <header className="page-head advisor-header">
+                <div>
+                    <span className="eyebrow">Powered by Google Gemini</span>
+                    <h1>AI Advisor</h1>
+                    <p>Ask anything about your portfolio, a stock, or the market — answers use your real holdings as context.</p>
                 </div>
-            </div>
+            </header>
 
             <div className="chat-container">
                 <div className="messages-list">
                     {messages.length === 0 && (
                         <div className="empty-chat">
-                            <div className="ai-icon-large">✨</div>
+                            <div className="ai-icon-large" aria-hidden="true">✦</div>
                             <h3>How can I help you today?</h3>
+                            <p className="small-text">Pick a starting point or type your own question below.</p>
                             <div className="starter-grid">
                                 {starterPrompts.map((prompt, idx) => (
                                     <button 
@@ -118,15 +121,17 @@ const AIAdvisor = () => {
                 </div>
 
                 <form className="input-area" onSubmit={handleSend}>
+                    <label htmlFor="advisor-input" className="sr-only">Message the AI Advisor</label>
                     <input
+                        id="advisor-input"
                         type="text"
                         placeholder="Ask about your portfolio, market trends, or specific stocks..."
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         autoFocus
                     />
-                    <button type="submit" disabled={!input.trim() || isLoading}>
-                        {isLoading ? '...' : 'Send'}
+                    <button type="submit" disabled={!input.trim() || isLoading} aria-label="Send message">
+                        {isLoading ? '…' : <IconArrowUpRight size={18} />}
                     </button>
                 </form>
             </div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { fetchAlertRules, createAlertRule, deleteAlertRule } from '../services/api';
+import { IconTrash } from '../components/ui/Icons';
 import './Alerts.css';
 
 type RuleType = 'PERCENTAGE_CHANGE' | 'TARGET_PRICE' | 'VOLUME_SPIKE';
@@ -110,30 +111,39 @@ const Alerts = () => {
         }
     };
 
-    if (loading) return <div className="page-loader">Loading Alerts...</div>;
+    if (loading) {
+        return (
+            <div className="alerts-page">
+                <div className="page-head"><div><div className="skeleton" style={{ width: 180, height: 32 }} /><div className="skeleton" style={{ width: 380, height: 16, marginTop: 12 }} /></div></div>
+                <div className="rules-grid">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton" style={{ height: 150, borderRadius: 16 }} />)}</div>
+            </div>
+        );
+    }
 
     const typeConfig = RULE_TYPES[newRule.template_type];
 
     return (
         <div className="alerts-page">
-            <header className="alerts-header reveal">
-                <div className="hbadge"><span className="ldot"></span> Monitoring Engine</div>
-                <h1 className="h1" style={{ margin: 0 }}>Smart<br /><span className="g-text">Alerts.</span></h1>
-                <p className="small-text" style={{ marginTop: 'var(--sp-16)', maxWidth: '560px' }}>
-                    Rules are checked every hour. Triggered alerts show up in the notification bell and on the Insights page.
-                </p>
-                <div style={{ marginTop: 'var(--sp-24)' }}>
-                    <button className="btn btn-primary" onClick={() => { setShowAdd(!showAdd); setFormError(null); }} aria-expanded={showAdd}>
-                        {showAdd ? 'Close' : '+ Create Rule'}
-                    </button>
+            <header className="page-head">
+                <div>
+                    <span className="eyebrow">Monitoring engine</span>
+                    <h1>Alerts</h1>
+                    <p>Rules are checked every hour. Triggered alerts appear in the notification bell and on the Insights page.</p>
                 </div>
+                <button className="btn btn-primary btn-sm" onClick={() => { setShowAdd(!showAdd); setFormError(null); }} aria-expanded={showAdd}>
+                    {showAdd ? 'Close' : '+ New rule'}
+                </button>
             </header>
 
             {loadError && <div className="alert-banner error" role="alert">{loadError}</div>}
             {actionError && <div className="alert-banner error" role="alert">{actionError}</div>}
 
             {showAdd && (
-                <div className="card reveal add-card" style={{ marginBottom: 'var(--sp-48)' }}>
+                <div className="card reveal add-card" style={{ marginBottom: 32 }}>
+                    <div className="add-card-head">
+                        <h2 className="card-title">Create an alert rule</h2>
+                        <p className="small-text">Choose a stock and the condition that should notify you.</p>
+                    </div>
                     <form className="add-rule-form" onSubmit={handleAddRule}>
                         <div className="input-group">
                             <label htmlFor="rule-symbol">Symbol</label>
@@ -187,8 +197,8 @@ const Alerts = () => {
                                 onChange={e => setNewRule({ ...newRule, condition_value: e.target.value })}
                             />
                         </div>
-                        <button type="submit" className="btn btn-primary" style={{ height: '52px' }} disabled={saving}>
-                            {saving ? 'Saving...' : 'Save Rule'}
+                        <button type="submit" className="btn btn-primary" style={{ height: 44 }} disabled={saving}>
+                            {saving ? 'Saving…' : 'Save rule'}
                         </button>
                     </form>
                     <p id="rule-hint" className="input-hint" style={{ marginTop: 'var(--sp-12)' }}>{typeConfig.hint}</p>
@@ -196,14 +206,17 @@ const Alerts = () => {
                 </div>
             )}
 
-            <div className="sec-label">Active Monitoring Rules</div>
+            <div className="pf-list-head">
+                <h2 className="card-title">Active rules</h2>
+                {rules.length > 0 && <span className="small-text">{rules.length} {rules.length === 1 ? 'rule' : 'rules'} monitoring</span>}
+            </div>
 
             {rules.length > 0 ? (
                 <div className="rules-grid reveal">
                     {rules.map((r, i) => (
                         <div className="rule-card" key={r.id || i}>
                             <div className="rule-header">
-                                <div className="rule-symbol">{r.symbol}</div>
+                                <div className="rule-symbol"><span className="rule-live" aria-hidden="true" />{r.symbol}</div>
                                 <div className="rule-type">{RULE_TYPES[r.template_type as RuleType]?.label || String(r.template_type).replace(/_/g, ' ')}</div>
                             </div>
                             <div className="rule-details">
@@ -212,7 +225,7 @@ const Alerts = () => {
                             </div>
                             <div className="rule-actions">
                                 <button className="rule-delete" onClick={() => handleDelete(r)} aria-label={`Delete ${r.symbol} alert rule`}>
-                                    Delete Rule
+                                    <IconTrash size={14} /> Delete
                                 </button>
                             </div>
                         </div>

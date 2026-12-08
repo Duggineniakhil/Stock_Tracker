@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { fetchAlerts, fetchPortfolio, fetchStockSentiment } from '../services/api';
 import './Insights.css';
@@ -58,47 +59,79 @@ const Insights = () => {
         getInsights();
     }, []);
 
-    if (loading) return <div className="page-loader">Gathering Market Intel...</div>;
+    if (loading) {
+        return (
+            <div className="insights-page">
+                <div className="page-head"><div><div className="skeleton" style={{ width: 180, height: 32 }} /><div className="skeleton" style={{ width: 360, height: 16, marginTop: 12 }} /></div></div>
+                <div className="ins-grid">{[0, 1, 2].map((i) => <div key={i} className="skeleton" style={{ height: 180, borderRadius: 16 }} />)}</div>
+            </div>
+        );
+    }
 
     return (
         <div className="insights-page">
-            <header className="reveal" style={{ paddingTop: 'var(--sp-48)', paddingBottom: 'var(--sp-32)' }}>
-                <div className="hbadge"><span className="ldot"></span> Signal Detection</div>
-                <h1 className="h1" style={{ margin: 0 }}>Market<br /><span className="g-text">Insights.</span></h1>
+            <header className="page-head">
+                <div>
+                    <span className="eyebrow">Signal detection</span>
+                    <h1>Insights</h1>
+                    <p>AI-generated market signals and every alert your rules have triggered, in one feed.</p>
+                </div>
             </header>
 
-            <div className="ins-grid">
-                {signals.length > 0 ? signals.map((s, i) => (
-                    <div className="ins-card reveal" key={`sig-${i}`}>
-                        <div className={`ins-tag ${s.tagClass}`}>{s.tag}</div>
-                        <div className="ins-title">{s.title}</div>
-                        <div className="ins-body">{s.body}</div>
-                        <div className="ins-meta">{s.meta}</div>
+            <section className="ins-section" aria-label="AI signals">
+                <div className="ins-section-head">
+                    <h2 className="card-title">AI signals</h2>
+                    <span className="small-text">{signals.length} active</span>
+                </div>
+                {signals.length > 0 ? (
+                    <div className="ins-grid">
+                        {signals.map((s, i) => (
+                            <article className="ins-card reveal" key={`sig-${i}`}>
+                                <div className={`ins-tag ${s.tagClass}`}>{s.tag}</div>
+                                <h3 className="ins-title">{s.title}</h3>
+                                <p className="ins-body">{s.body}</p>
+                                <div className="ins-meta">{s.meta}</div>
+                            </article>
+                        ))}
                     </div>
-                )) : (
-                    <div className="ins-card" style={{ borderStyle: 'dashed', justifyContent: 'center', alignItems: 'center', opacity: 0.6 }}>
-                        <div className="muted" style={{ textAlign: 'center', padding: 'var(--sp-16)' }}>
-                            No AI signals available right now.
-                        </div>
+                ) : (
+                    <div className="empty-state">
+                        <strong>No AI signals right now</strong>
+                        <span>Signals appear here when the engine spots notable moves across your watchlist and holdings.</span>
                     </div>
                 )}
+            </section>
 
-                {alerts.length > 0 ? alerts.map((a, i) => (
-                    <div className="ins-card reveal" key={`alt-${a.id || i}`}>
-                        <div className="ins-tag tag-info">{a.alertType || 'System Alert'}</div>
-                        <div className="ins-title">{a.symbol} triggered an alert</div>
-                        <div className="ins-body">{a.message}</div>
-                        {a.reason && <div className="ins-body muted" style={{ marginTop: '8px', fontStyle: 'italic' }}>"{a.reason}"</div>}
-                        <div className="ins-meta">{new Date(a.timestamp || a.createdAt).toLocaleString()}</div>
+            <section className="ins-section" aria-label="Triggered alerts">
+                <div className="ins-section-head">
+                    <h2 className="card-title">Triggered alerts</h2>
+                    <Link to="/alerts" className="small-text ins-link">Manage rules →</Link>
+                </div>
+                {alerts.length > 0 ? (
+                    <div className="ins-feed">
+                        {alerts.map((a, i) => (
+                            <article className="ins-feed-item reveal" key={`alt-${a.id || i}`}>
+                                <span className="ins-feed-dot" aria-hidden="true" />
+                                <div className="ins-feed-body">
+                                    <div className="ins-feed-top">
+                                        <b>{a.symbol}</b>
+                                        <span className="ins-tag tag-info">{a.alertType || 'System alert'}</span>
+                                        <time className="ins-meta">{new Date(a.timestamp || a.createdAt).toLocaleString()}</time>
+                                    </div>
+                                    <p className="ins-body">{a.message}</p>
+                                    {a.reason && <p className="ins-reason">{a.reason}</p>}
+                                </div>
+                            </article>
+                        ))}
                     </div>
-                )) : (
-                    <div className="ins-card" style={{ borderStyle: 'dashed', justifyContent: 'center', alignItems: 'center', opacity: 0.6 }}>
-                        <div className="muted" style={{ textAlign: 'center', padding: 'var(--sp-16)' }}>
-                            Your custom alerts will appear here once triggered.
-                        </div>
+                ) : (
+                    <div className="empty-state">
+                        <strong>No alerts triggered yet</strong>
+                        <span>When one of your alert rules fires, it shows up here and in the notification bell.</span>
+                        <Link to="/alerts" className="btn btn-secondary btn-sm">Create an alert rule</Link>
                     </div>
                 )}
-            </div>
+            </section>
         </div>
     );
 };

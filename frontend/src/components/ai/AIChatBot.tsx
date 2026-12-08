@@ -1,6 +1,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { chatWithAI, fetchChatHistory, fetchPortfolio } from '../../services/api';
+import { IconArrowUpRight, IconPlus, IconSpark, IconTrash } from '../ui/Icons';
 import './AIChatBot.css';
 
 interface AIChatMessage {
@@ -105,19 +106,22 @@ const AIChatBot = () => {
                 <div className="ai-chat-window">
                     <div className="ai-chat-header">
                         <div className="ai-chat-title">
-                            <span className="ldot"></span>
-                            AI Advisor
+                            <span className="ai-chat-avatar" aria-hidden="true">✦</span>
+                            <div>
+                                <b>Quotra AI</b>
+                                <small>Knows your portfolio</small>
+                            </div>
                         </div>
                         <div className="ai-header-actions">
-                            <button className="ai-clear-btn" title="Clear chat" aria-label="Clear chat" onClick={handleClear}>🗑️</button>
-                            <button className="ai-close-btn" aria-label="Close AI assistant" onClick={() => setIsOpen(false)}>×</button>
+                            <button className="ai-clear-btn" title="Clear chat" aria-label="Clear chat" onClick={handleClear}><IconTrash size={15} /></button>
+                            <button className="ai-close-btn" aria-label="Close AI assistant" onClick={() => setIsOpen(false)}><IconPlus size={17} style={{ transform: 'rotate(45deg)' }} /></button>
                         </div>
                     </div>
 
                     <div className="ai-chat-messages">
                         {messages.length === 0 && (
                             <div className="ai-empty">
-                                <div className="ai-bot-icon-large">✨</div>
+                                <div className="ai-bot-icon-large" aria-hidden="true">✦</div>
                                 <h4>How can I help you?</h4>
                                 <div className="ai-starters">
                                     {starterPrompts.map((p, i) => (
@@ -148,14 +152,15 @@ const AIChatBot = () => {
                     </div>
 
                     <form className="ai-chat-input" onSubmit={(e) => handleSend(e)}>
-                        <input 
-                            type="text" 
-                            placeholder="Type a message..." 
+                        <input
+                            type="text"
+                            aria-label="Message Quotra AI"
+                            placeholder="Ask anything…"
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
                         />
                         <button type="submit" disabled={!input.trim() || isLoading}>
-                            {isLoading ? '...' : '→'}
+                            {isLoading ? '…' : <IconArrowUpRight size={16} />}
                         </button>
                     </form>
                 </div>
@@ -168,7 +173,7 @@ const AIChatBot = () => {
                 aria-expanded={isOpen}
                 title="Ask Quotra AI"
             >
-                {isOpen ? '×' : '✨'}
+                {isOpen ? <IconPlus size={22} style={{ transform: 'rotate(45deg)' }} /> : <IconSpark size={22} />}
             </button>
         </div>
     );

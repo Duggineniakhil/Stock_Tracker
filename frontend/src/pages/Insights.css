@@ -1,70 +1,85 @@
-/* Insights Page */
+/* ═══════════════ Insights ═══════════════ */
 
-.insights-page {
-    margin-bottom: var(--sp-64);
-}
+.ins-section + .ins-section { margin-top: 40px; }
+.ins-section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.ins-section-head .card-title { font-size: 15px; }
+.ins-link { color: var(--text-muted); }
+.ins-link:hover { color: var(--accent-green); }
 
 .ins-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-    gap: var(--sp-24);
-    margin-top: var(--sp-32);
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
 }
 
 .ins-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card);
-    padding: var(--sp-24);
     display: flex;
     flex-direction: column;
-    gap: var(--sp-16);
-    transition: var(--transition-base);
-    box-shadow: var(--shadow-subtle);
+    gap: 10px;
+    padding: 22px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-glass);
+    box-shadow: var(--shadow-premium);
+    transition: border-color 0.2s ease, transform 0.2s ease;
 }
-
-.ins-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent-green-glow);
-}
+.ins-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
 
 .ins-tag {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 4px 12px;
-    border-radius: 6px;
     width: fit-content;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 550;
+    letter-spacing: 0;
+    text-transform: none;
 }
+.tag-bull { background: rgba(16, 227, 154, 0.1); color: var(--market-green); }
+.tag-bear { background: rgba(255, 92, 108, 0.1); color: var(--market-red); }
+.tag-warn { background: rgba(255, 192, 66, 0.1); color: var(--market-yellow); }
+.tag-info { background: var(--accent-blue-dim); color: var(--accent-blue); }
 
-.tag-bull { background: rgba(0, 232, 135, 0.1); color: var(--market-green); }
-.tag-bear { background: rgba(240, 80, 80, 0.1); color: var(--market-red); }
-.tag-warn { background: rgba(240, 165, 0, 0.1); color: var(--market-yellow); }
-.tag-info { background: rgba(56, 130, 220, 0.1); color: var(--market-blue); }
+.ins-title { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.4; }
+.ins-body { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+.ins-meta { margin-top: auto; font-size: 12px; color: var(--text-dim); }
 
-.ins-title {
-    font-family: var(--font-site);
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--text-main);
-    line-height: 1.4;
+/* Alert feed */
+.ins-feed {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--bg-surface);
+    overflow: hidden;
 }
-
-.ins-body {
-    font-size: 14px;
+.ins-feed-item {
+    display: flex;
+    gap: 14px;
+    padding: 16px 20px;
+    transition: background 0.15s ease;
+}
+.ins-feed-item + .ins-feed-item { border-top: 1px solid var(--border-subtle); }
+.ins-feed-item:hover { background: var(--bg-hover); }
+.ins-feed-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    box-shadow: 0 0 0 4px var(--accent-blue-dim);
+}
+.ins-feed-body { flex: 1; min-width: 0; }
+.ins-feed-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.ins-feed-top b { font-size: 14.5px; font-weight: 600; }
+.ins-feed-top .ins-meta { margin: 0 0 0 auto; }
+.ins-reason {
+    margin-top: 8px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    font-size: 13px;
     color: var(--text-muted);
-    line-height: 1.7;
 }
 
-.ins-meta {
-    margin-top: var(--sp-8);
-    font-size: 12px;
-    color: var(--text-dim);
-}
-
-@media (max-width: 768px) {
-    .ins-grid {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 640px) {
+    .ins-grid { grid-template-columns: 1fr; }
+    .ins-feed-top .ins-meta { margin-left: 0; width: 100%; }
 }

@@ -7,7 +7,7 @@ import './Portfolio.css';
 
 Chart.register(...registerables);
 
-const COLORS = ['#10e39a', '#4f8cff', '#e8590c', '#ffc042', '#ff7a8a', '#5ee7ff', '#f472b6', '#8fa3bf'];
+const COLORS = ['#1d6b47', '#141412', '#e8590c', '#2f5aa8', '#b7791f', '#7a4e8c', '#8aa89a', '#bdb7aa'];
 const CONCENTRATION_THRESHOLD = 40;
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
@@ -388,7 +388,7 @@ const Portfolio = () => {
                     )}
                     {strategyTip && (
                         <div className="strategy-card">
-                            <div className="strat-lbl">✦ Strategy tip</div>
+                            <div className="strat-lbl">Strategy tip</div>
                             <div className="strat-body">{strategyTip}</div>
                         </div>
                     )}

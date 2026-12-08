@@ -1,38 +1,107 @@
-/* Global Quotra App Styles */
+/* App shell */
 
 .site {
+  position: relative;
   background: var(--bg-site);
   color: var(--text-main);
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
 }
 
-/* Shared Section Label */
-.sec-label {
-  font-size: 11px;
-  color: var(--accent-green);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  font-weight: 700;
-  margin-bottom: var(--sp-16);
+/* Soft brand glow at the top of every app page */
+.site::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 520px;
+  background:
+    radial-gradient(600px 240px at 18% -40px, rgba(16, 227, 154, 0.09), transparent 70%),
+    radial-gradient(700px 260px at 82% -60px, rgba(79, 140, 255, 0.08), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
 }
 
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-  width: 6px;
+.app-main {
+  flex: 1;
+  padding-bottom: var(--sp-96);
 }
-::-webkit-scrollbar-track {
+
+/* App footer */
+.app-footer {
+  border-top: 1px solid var(--border-subtle);
+}
+.app-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  flex-wrap: wrap;
+  padding-top: var(--sp-24);
+  padding-bottom: var(--sp-24);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.app-footer-inner nav { display: flex; gap: var(--sp-24); }
+.app-footer-inner a { color: var(--text-muted); }
+.app-footer-inner a:hover { color: var(--text-main); }
+.app-footer .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+}
+.app-footer .status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+}
+
+/* Full-screen loader */
+.boot-loader {
+  display: grid;
+  place-items: center;
+  height: 100vh;
   background: var(--bg-site);
 }
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
+.boot-loader .mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+.boot-loader .bar {
+  width: 120px;
+  height: 2px;
+  margin-top: 16px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+  background-size: 200% 100%;
+  animation: bootbar 1.1s ease-in-out infinite;
+}
+@keyframes bootbar {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
 }
 
-/* Selection */
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  border: 3px solid var(--bg-site);
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.16); }
+
 ::selection {
-  background: var(--accent-green);
-  color: var(--bg-site);
+  background: rgba(16, 227, 154, 0.3);
+  color: #fff;
 }

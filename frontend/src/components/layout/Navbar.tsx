@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import NotificationBell from './NotificationBell';
+import Logo from './Logo';
 import './Navbar.css';
 
 const APP_LINKS = [
@@ -49,8 +50,8 @@ const Navbar = () => {
     return (
         <nav className="nav" aria-label="Main">
             <div className="nav-container">
-                <Link to={user ? '/dashboard' : '/'} className="logo">
-                    <span className="ldot"></span>Quotra
+                <Link to={user ? '/dashboard' : '/'} className="logo" aria-label="Quotra home">
+                    <Logo size={26} />
                 </Link>
 
                 <ul id="main-menu" className={`nl ${isMenuOpen ? 'active' : ''}`}>
@@ -78,7 +79,7 @@ const Navbar = () => {
                                 <Link to="/login">Log in</Link>
                             </li>
                             <li className="mobile-only">
-                                <Link to="/register" style={{ color: 'var(--accent-green)' }}>Join Quotra</Link>
+                                <Link to="/register" className="mobile-cta">Get started</Link>
                             </li>
                         </>
                     )}
@@ -94,14 +95,16 @@ const Navbar = () => {
                                 </span>
                                 <span className="user-name">{displayName}</span>
                             </NavLink>
-                            <button onClick={handleLogout} className="nav-logout desktop-only">
-                                Log out
+                            <button onClick={handleLogout} className="nav-logout desktop-only" title="Log out" aria-label="Log out">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" />
+                                </svg>
                             </button>
                         </>
                     ) : (
                         <>
                             <Link to="/login" className="nav-login desktop-only">Log in</Link>
-                            <Link to="/register" className="ncta desktop-only">Get started free</Link>
+                            <Link to="/register" className="btn btn-primary btn-sm desktop-only">Get started</Link>
                         </>
                     )}
 

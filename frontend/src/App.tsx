@@ -6,6 +6,7 @@ import Login from './pages/Auth/Login';
 import Register from './pages/Auth/Register';
 import Landing from './pages/Landing';
 import MainLayout from './components/layout/MainLayout';
+import Logo from './components/layout/Logo';
 import './App.css';
 
 // Lazy-loaded pages
@@ -22,12 +23,11 @@ const StockDetails = lazy(() => import('./pages/StockDetails'));
 const Settings = lazy(() => import('./pages/Settings'));
 
 const PageLoader = () => (
-  <div style={{
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    height: '100vh', color: 'var(--accent-green)', fontSize: '1rem',
-    background: 'var(--bg-site)'
-  }}>
-    <span className="syne" style={{ fontWeight: 800, letterSpacing: '1px' }}>QUOTRA...</span>
+  <div className="boot-loader" role="status" aria-label="Loading">
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <Logo size={30} />
+      <div className="bar" />
+    </div>
   </div>
 );
 

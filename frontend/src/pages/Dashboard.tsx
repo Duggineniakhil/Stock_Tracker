@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchPortfolioSummary, fetchPortfolio, fetchPortfolioHistory, fetchStockHistory, fetchPortfolioHealth } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -8,6 +8,8 @@ import './Dashboard.css';
 
 Chart.register(...registerables);
 
+const CHART_FONT = { family: 'Geist', size: 11 };
+
 const Dashboard = () => {
     const { user } = useAuth();
     const [summary, setSummary] = useState<any | null>(null);
@@ -16,7 +18,7 @@ const Dashboard = () => {
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [chartLoading, setChartLoading] = useState(false);
-    
+
     // Chart state
     const [history, setHistory] = useState<any[]>([]);
     const [range, setRange] = useState('1mo');
@@ -59,7 +61,7 @@ const Dashboard = () => {
             try {
                 loadSummary();
                 const portfolioRes = await fetchPortfolio();
-                const sortedHoldings = [...portfolioRes.data].sort((a, b) => 
+                const sortedHoldings = [...portfolioRes.data].sort((a, b) =>
                     (b.currentPrice * b.quantity) - (a.currentPrice * a.quantity)
                 ).slice(0, 6);
                 setHoldings(sortedHoldings);
@@ -89,13 +91,13 @@ const Dashboard = () => {
 
             const ctx = chartRef.current.getContext('2d');
             if (!ctx) return;
-            const gradient = ctx.createLinearGradient(0, 0, 0, 120);
-            
+            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+
             // Determine if overall history trend is positive
             const isTrendPositive = history.length > 1 ? history[history.length - 1].value >= history[0].value : true;
-            const color = isTrendPositive ? '0, 232, 135' : '240, 80, 80';
-            
-            gradient.addColorStop(0, `rgba(${color}, 0.2)`);
+            const color = isTrendPositive ? '16, 227, 154' : '255, 92, 108';
+
+            gradient.addColorStop(0, `rgba(${color}, 0.22)`);
             gradient.addColorStop(1, `rgba(${color}, 0)`);
 
             chartInstance.current = new Chart(ctx, {
@@ -111,9 +113,12 @@ const Dashboard = () => {
                         borderColor: `rgb(${color})`,
                         backgroundColor: gradient,
                         fill: true,
-                        tension: 0.4,
+                        tension: 0.35,
                         pointRadius: 0,
-                        pointHoverRadius: 6,
+                        pointHoverRadius: 5,
+                        pointHoverBackgroundColor: `rgb(${color})`,
+                        pointHoverBorderColor: '#07080b',
+                        pointHoverBorderWidth: 2,
                         borderWidth: 2,
                         yAxisID: 'y'
                     }]
@@ -126,27 +131,38 @@ const Dashboard = () => {
                         tooltip: {
                             mode: 'index',
                             intersect: false,
-                            backgroundColor: '#1a1a1a',
-                            titleColor: '#888',
-                            bodyColor: '#fff',
-                            borderColor: '#333',
+                            backgroundColor: '#11141b',
+                            titleColor: '#9097a6',
+                            bodyColor: '#eef0f4',
+                            borderColor: 'rgba(255,255,255,0.12)',
                             borderWidth: 1,
+                            cornerRadius: 10,
                             padding: 12,
+                            titleFont: { family: 'Geist', size: 12 },
+                            bodyFont: { family: 'Geist', size: 13, weight: 600 },
                             displayColors: true,
                             callbacks: {
                                 label: (context) => {
                                     const val = context.parsed.y;
                                     const label = context.dataset.label || '';
                                     if (val === null) return '';
-                                    return `${label}: ${label.includes('Benchmark') ? val.toFixed(2) + '%' : '$' + val.toLocaleString()}`;
+                                    return `${label}: ${label.includes('Benchmark') || label.includes('Perf') ? val.toFixed(2) + '%' : '$' + val.toLocaleString()}`;
                                 }
                             }
                         }
                     },
                     scales: {
-                        x: { display: false },
-                        y: { display: false, position: 'left' },
-                        yBenchmark: { display: false, position: 'right' }
+                        x: {
+                            grid: { display: false },
+                            border: { display: false },
+                            ticks: { color: '#5d6372', maxTicksLimit: 6, maxRotation: 0, font: CHART_FONT }
+                        },
+                        y: {
+                            position: 'right',
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            border: { display: false },
+                            ticks: { color: '#5d6372', maxTicksLimit: 5, font: CHART_FONT }
+                        }
                     },
                     interaction: {
                         intersect: false,
@@ -163,7 +179,6 @@ const Dashboard = () => {
                 const pNorm = history.map(h => ((h.value - pStart) / pStart) * 100);
                 const bNorm = benchmarkData.map(b => ((b.price - bStart) / bStart) * 100);
 
-                // Update datasets to normalized percentage
                 chartInstance.current.data.datasets = [
                     {
                         label: 'Portfolio Perf.',
@@ -171,21 +186,23 @@ const Dashboard = () => {
                         borderColor: `rgb(${color})`,
                         backgroundColor: 'transparent',
                         borderWidth: 2,
-                        tension: 0.4,
+                        tension: 0.35,
                         pointRadius: 0
                     },
                     {
                         label: 'S&P 500 Benchmark',
                         data: bNorm,
-                        borderColor: 'rgba(255, 255, 255, 0.2)',
-                        borderDash: [5, 5],
+                        borderColor: 'rgba(79, 140, 255, 0.85)',
+                        borderDash: [4, 4],
                         borderWidth: 1.5,
-                        tension: 0.4,
+                        tension: 0.35,
                         pointRadius: 0
                     }
                 ];
-                chartInstance.current.options.scales.y.display = true;
-                chartInstance.current.options.scales.y.ticks = { callback: (v: any) => v + '%' };
+                chartInstance.current.options.scales.y.ticks = {
+                    ...chartInstance.current.options.scales.y.ticks,
+                    callback: (v: any) => v + '%'
+                };
             }
 
             chartInstance.current.update();
@@ -197,122 +214,186 @@ const Dashboard = () => {
         loadHistory(r);
     };
 
-    if (loading) return <div className="page-loader">Loading Dashboard...</div>;
+    if (loading) {
+        return (
+            <div className="dash">
+                <div className="page-head">
+                    <div>
+                        <div className="skeleton" style={{ width: 220, height: 32 }} />
+                        <div className="skeleton" style={{ width: 320, height: 16, marginTop: 12 }} />
+                    </div>
+                </div>
+                <div className="dash-kpis">
+                    {[0, 1, 2, 3].map((i) => <div key={i} className="skeleton" style={{ height: 116, borderRadius: 16 }} />)}
+                </div>
+                <div className="skeleton" style={{ height: 380, borderRadius: 16, marginTop: 16 }} />
+            </div>
+        );
+    }
 
     const totalValue = summary?.totalCurrentValue || 0;
+    const totalPL = summary?.totalProfitLoss || 0;
+    const totalInvested = summary?.totalInvestment || 0;
     const totalReturnPercent = summary?.totalProfitLossPercent || 0;
     const isPositive = totalReturnPercent >= 0;
     const hasHoldings = holdings.length > 0;
     const scoreClass = healthScore === null ? 'muted' : healthScore > 70 ? 'up' : healthScore > 40 ? 'warning' : 'dn';
+    const fmt = (n: number) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+    const firstName = user?.name?.split(' ')[0];
+    const today = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 
     return (
-        <div className="dashboard-container">
-            <header className="hero reveal" style={{ padding: 'var(--sp-48) 0 var(--sp-32)' }}>
-                <div className="hbadge"><span className="ldot"></span> Performance Overview</div>
-                <h1 className="h1">
-                    {user?.name ? `Welcome back, ${user.name.split(' ')[0]}` : 'Your Portfolio'},<br />
-                    <span className="g-text">At a Glance.</span>
-                </h1>
+        <div className="dash">
+            <header className="page-head">
+                <div>
+                    <span className="eyebrow">{today}</span>
+                    <h1>{greeting}{firstName ? `, ${firstName}` : ''}</h1>
+                    <p>Here's how your portfolio is doing today.</p>
+                </div>
+                <div className="dash-actions">
+                    <Link to="/markets" className="btn btn-secondary btn-sm">Explore markets</Link>
+                    <Link to="/portfolio?add=1" className="btn btn-primary btn-sm">+ Add holding</Link>
+                </div>
             </header>
 
             {loadError && <div className="alert-banner error" role="alert">{loadError}</div>}
 
-        <div className="db-wrap reveal" style={{ maxWidth: '800px', marginBottom: 'var(--sp-64)' }}>
-                <div className="db-bar">
-                    <div className="dots">
-                        <div className="dot" style={{ background: 'var(--market-red)' }}></div>
-                        <div className="dot" style={{ background: 'var(--market-yellow)' }}></div>
-                        <div className="dot" style={{ background: 'var(--market-green)' }}></div>
-                    </div>
-                    <span className="small-text muted">quotra — dashboard summary</span>
-                    <div style={{ width: '46px' }}></div>
-                </div>
-                <div className="db-body">
-                    <div className="db-top">
-                        <div>
-                            <div className="bal-lbl">Total portfolio value</div>
-                            <div className="bal-val">
-                                ${totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                {hasHoldings && (
-                                    <span className={`bal-ch ${isPositive ? 'up' : 'dn'}`} title="Total return since purchase">
-                                        {isPositive ? '+' : ''}{totalReturnPercent.toFixed(2)}%
-                                        <span className="small-text muted"> total return</span>
-                                    </span>
-                                )}
-                            </div>
+            <section className="dash-kpis" aria-label="Portfolio summary">
+                <div className="card kpi kpi-hero">
+                    <div className="kpi-label">Portfolio value</div>
+                    <div className="kpi-value">${fmt(totalValue)}</div>
+                    {hasHoldings ? (
+                        <div className={`kpi-sub ${isPositive ? 'up' : 'dn'}`}>
+                            {isPositive ? '▲' : '▼'} {isPositive ? '+' : '-'}${fmt(Math.abs(totalPL))} ({isPositive ? '+' : ''}{totalReturnPercent.toFixed(2)}%)
+                            <span className="muted"> all time</span>
                         </div>
-                        <div className="tabs">
-                            <button 
-                                className={`tab benchmark-toggle ${showBenchmark ? 'a' : ''}`}
+                    ) : <div className="kpi-sub muted">No holdings yet</div>}
+                </div>
+                <div className="card kpi">
+                    <div className="kpi-label">Invested</div>
+                    <div className="kpi-value sm">${fmt(totalInvested)}</div>
+                    <div className="kpi-sub muted">Total cost basis</div>
+                </div>
+                <div className="card kpi">
+                    <div className="kpi-label">Health score</div>
+                    {hasHoldings ? (
+                        <>
+                            <div className="kpi-value sm">
+                                <span className={scoreClass}>{healthScore ?? '--'}</span>
+                                <span className="kpi-unit">/100</span>
+                            </div>
+                            <div className="kpi-meter" aria-hidden="true">
+                                <b className={scoreClass} style={{ width: `${healthScore ?? 0}%` }} />
+                            </div>
+                        </>
+                    ) : <div className="kpi-sub muted">Add holdings to get a score</div>}
+                </div>
+                <div className="card kpi">
+                    <div className="kpi-label">Holdings</div>
+                    <div className="kpi-value sm">{summary?.totalHoldings ?? holdings.length}</div>
+                    <Link to="/portfolio" className="kpi-link">View portfolio →</Link>
+                </div>
+            </section>
+
+            <div className="dash-grid">
+                <section className="card dash-chart-card" aria-label="Performance">
+                    <div className="dash-card-head">
+                        <div>
+                            <h2 className="card-title">Performance</h2>
+                            <p className="small-text">{showBenchmark ? 'Return vs. S&P 500 (%)' : 'Portfolio value over time'}</p>
+                        </div>
+                        <div className="dash-controls">
+                            <button
+                                className={`seg-toggle ${showBenchmark ? 'on' : ''}`}
                                 onClick={() => setShowBenchmark(!showBenchmark)}
                                 aria-pressed={showBenchmark}
                                 disabled={!hasHoldings}
-                                style={{ marginRight: 'var(--sp-12)', fontSize: '10px' }}
                             >
-                                VS S&P 500
+                                <span className="seg-dot" /> vs S&amp;P 500
                             </button>
-                            {['1w', '1mo', '6mo', '1y'].map(r => (
-                                <button 
-                                    key={r} 
-                                    className={`tab ${range === r ? 'a' : ''}`}
-                                    onClick={() => handleRangeChange(r)}
-                                    aria-pressed={range === r}
-                                    disabled={!hasHoldings}
-                                    style={{ textTransform: 'uppercase' }}
-                                >
-                                    {r === '1mo' ? '1M' : r === '6mo' ? '6M' : r.toUpperCase()}
-                                </button>
-                            ))}
+                            <div className="seg" role="group" aria-label="Time range">
+                                {['1w', '1mo', '6mo', '1y'].map(r => (
+                                    <button
+                                        key={r}
+                                        className={range === r ? 'on' : ''}
+                                        onClick={() => handleRangeChange(r)}
+                                        aria-pressed={range === r}
+                                        disabled={!hasHoldings}
+                                    >
+                                        {r === '1mo' ? '1M' : r === '6mo' ? '6M' : r.toUpperCase()}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
                     </div>
-                    
-                    <div className="stat-card reveal" style={{ animationDelay: '0.3s' }}>
-                        <div className="stat-label">Health Score</div>
-                        {hasHoldings ? (
-                            <div className="stat-value">
-                                <span className={scoreClass}>{healthScore ?? '--'}</span>
-                                <span className="unit">/100</span>
-                            </div>
-                        ) : (
-                            <div className="small-text">Add holdings to get a score</div>
-                        )}
-                    </div>
-
-                    <div className="chart-box" style={{ height: '120px', position: 'relative' }}>
+                    <div className="dash-chart">
                         <canvas ref={chartRef}></canvas>
-                        {chartLoading && <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', color: 'var(--text-muted)' }}>Updating...</div>}
+                        {chartLoading && <div className="dash-chart-msg"><span className="skeleton" /></div>}
                         {!chartLoading && history.length === 0 && (
-                            <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', color: 'var(--text-muted)', textAlign: 'center' }}>
+                            <div className="dash-chart-msg">
                                 {hasHoldings ? 'No price history for this range yet' : 'Your performance chart will appear here'}
                             </div>
                         )}
                     </div>
+                </section>
 
-                    <div className="sec-label">Top Holdings</div>
-                    <div className="scards">
-                        {hasHoldings ? holdings.map((h, i) => (
-                            <Link className="sc" key={h.id || i} to={`/stock/${h.symbol}`} aria-label={`View ${h.symbol} details`}>
-                                <div className="sc-sym">{h.symbol}</div>
-                                <div className="sc-nm">{h.quantity} shares</div>
-                                <div className="sc-px">${h.currentPrice?.toFixed(2)}</div>
-                                <div className={`sc-ch ${h.profitLossPercent >= 0 ? 'up' : 'dn'}`} title="Total return since purchase">
-                                    {h.profitLossPercent >= 0 ? '+' : ''}{h.profitLossPercent?.toFixed(2)}%
-                                </div>
-                            </Link>
-                        )) : (
-                            <div className="empty-state" style={{ gridColumn: '1 / -1' }}>
-                                <strong>Your portfolio is empty</strong>
-                                <span>Add the stocks you own to track their value, performance and health score.</span>
-                                <Link to="/portfolio?add=1" className="btn btn-primary">+ Add your first holding</Link>
-                            </div>
-                        )}
-                    </div>
-                </div>
-
-                <div className="db-sidebar reveal">
+                <aside className="dash-side">
                     <InsightCard hasHoldings={hasHoldings} />
-                </div>
+                </aside>
             </div>
+
+            <section className="dash-holdings" aria-label="Top holdings">
+                <div className="dash-section-head">
+                    <h2 className="card-title">Top holdings</h2>
+                    {hasHoldings && <Link to="/portfolio" className="dash-more">See all →</Link>}
+                </div>
+                {hasHoldings ? (
+                    <div className="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Symbol</th>
+                                    <th className="r">Shares</th>
+                                    <th className="r">Price</th>
+                                    <th className="r">Value</th>
+                                    <th className="r">Return</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {holdings.map((h, i) => {
+                                    const up = (h.profitLossPercent ?? 0) >= 0;
+                                    return (
+                                        <tr key={h.id || i}>
+                                            <td>
+                                                <Link to={`/stock/${h.symbol}`} className="sym-cell" aria-label={`View ${h.symbol} details`}>
+                                                    <span className="sym-badge">{h.symbol.slice(0, 2)}</span>
+                                                    <b>{h.symbol}</b>
+                                                </Link>
+                                            </td>
+                                            <td className="r muted">{h.quantity}</td>
+                                            <td className="r">${h.currentPrice?.toFixed(2)}</td>
+                                            <td className="r">${fmt((h.currentPrice || 0) * h.quantity)}</td>
+                                            <td className="r">
+                                                <span className={`chip ${up ? 'up' : 'dn'}`}>
+                                                    {up ? '+' : ''}{h.profitLossPercent?.toFixed(2)}%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+                ) : (
+                    <div className="empty-state">
+                        <strong>Your portfolio is empty</strong>
+                        <span>Add the stocks you own to track their value, performance and health score.</span>
+                        <Link to="/portfolio?add=1" className="btn btn-primary btn-sm">+ Add your first holding</Link>
+                    </div>
+                )}
+            </section>
         </div>
     );
 };

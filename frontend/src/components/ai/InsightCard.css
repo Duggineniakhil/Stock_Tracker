@@ -1,88 +1,93 @@
 .insight-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
     height: 100%;
     display: flex;
     flex-direction: column;
+    padding: 22px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-subtle);
+    background:
+        radial-gradient(420px 220px at 100% 0%, rgba(155, 135, 255, 0.12), transparent 65%),
+        radial-gradient(360px 200px at 0% 100%, rgba(16, 227, 154, 0.08), transparent 65%),
+        var(--bg-surface);
+    box-shadow: var(--shadow-premium);
 }
 
 .ic-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 20px;
 }
 
 .ic-badge {
-    background: rgba(0, 232, 135, 0.1);
-    color: var(--accent-green);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 550;
+    color: #c8bfff;
+    background: rgba(155, 135, 255, 0.12);
+    border: 1px solid rgba(155, 135, 255, 0.25);
 }
 
 .ic-refresh {
-    background: none;
-    border: 1px solid var(--border-color);
-    color: #666;
-    font-size: 0.7rem;
-    padding: 4px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.3s;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    box-shadow: 0 0 0 1px var(--border-strong) inset;
+    transition: color 0.15s ease, background 0.15s ease;
 }
-
-.ic-refresh:hover {
-    color: #fff;
-    border-color: #555;
-}
+.ic-refresh:hover { color: var(--text-main); background: var(--bg-hover); }
+.ic-refresh:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .ic-content h3 {
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
 }
 
 .ic-body {
-    margin-top: 1.5rem;
-    font-size: 0.85rem;
-    color: #aaa;
-    line-height: 1.6;
+    margin-top: 16px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    max-height: 300px;
+    overflow-y: auto;
 }
 
 .ic-body h3 {
-    font-size: 0.95rem;
-    color: #fff;
-    margin-top: 1rem;
-    margin-bottom: 0.5rem;
+    font-size: 14px;
+    color: var(--text-main);
+    margin-top: 14px;
+    margin-bottom: 6px;
 }
 
-.ic-body ul {
-    padding-left: 1rem;
-    margin-bottom: 1rem;
-}
-
-.ic-body li {
-    margin-bottom: 0.25rem;
-}
+.ic-body ul { padding-left: 18px; margin-bottom: 12px; }
+.ic-body li { margin-bottom: 4px; }
+.ic-body strong { color: var(--text-main); font-weight: 550; }
 
 .ic-empty {
     flex: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 1rem;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 16px;
+    font-size: 14px;
 }
 
 .insight-card.loading {
-    display: flex;
     align-items: center;
     justify-content: center;
-    color: #555;
-    font-size: 0.9rem;
+    min-height: 260px;
+    color: var(--text-muted);
+    font-size: 14px;
 }

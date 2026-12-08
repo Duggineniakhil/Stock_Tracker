@@ -81,7 +81,7 @@ const InsightCard = ({ hasHoldings }: InsightCardProps) => {
     return (
         <div className="insight-card reveal">
             <div className="ic-header">
-                <div className="ic-badge">✨ AI Insights</div>
+                <div className="ic-badge">✦ AI Insights</div>
                 {report && hasHoldings && (
                     <button
                         className="ic-refresh"
@@ -97,7 +97,7 @@ const InsightCard = ({ hasHoldings }: InsightCardProps) => {
 
             {report ? (
                 <div className="ic-content">
-                    <h3 className="syne">Health Summary</h3>
+                    <h3>Health summary</h3>
                     <p className="small-text">{report.summary}</p>
                     <div
                         className="ic-body"

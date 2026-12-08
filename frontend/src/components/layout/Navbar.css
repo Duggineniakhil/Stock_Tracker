@@ -41,6 +41,7 @@
 }
 .nl a:hover { color: var(--text-main); }
 .nl a.active { color: var(--text-main); background: var(--bg-surface); box-shadow: 0 0 0 1px var(--border-subtle) inset; }
+.nl a.active::before { content: ''; width: 5px; height: 5px; margin-right: 7px; border-radius: 50%; background: var(--ember); }
 
 /* Right side */
 .nav-actions { display: flex; gap: 6px; align-items: center; margin-left: auto; }

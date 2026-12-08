@@ -1,6 +1,7 @@
 /* ═══════════════ Pricing ═══════════════ */
 
 .pricing-page { position: relative; }
+.pricing-page::before { content: ''; position: absolute; left: 50%; top: 0; width: min(900px, 100%); height: 420px; transform: translateX(-50%); background: radial-gradient(ellipse 50% 55% at 50% 30%, var(--ember-glow-2), transparent 70%); pointer-events: none; z-index: -1; }
 
 .pricing-header { max-width: 680px; margin: 0 auto; padding: 64px 0 44px; text-align: center; }
 .pricing-header .eyebrow { margin-bottom: 18px; }
@@ -21,7 +22,7 @@
 
 .plan-card { position: relative; display: flex; flex-direction: column; padding: 32px; }
 .plan-card + .plan-card { border-left: 1px solid var(--border-subtle); }
-.plan-card.featured { background: var(--bg-surface-alt); }
+.plan-card.featured { background: var(--bg-surface-alt); box-shadow: inset 0 3px 0 var(--ember); }
 .plan-card.current::before {
     content: 'Your plan';
     position: absolute;
@@ -50,7 +51,7 @@
     color: var(--text-muted);
     background: var(--bg-sunken);
 }
-.plan-card.featured .plan-badge { color: var(--brand); background: var(--brand-tint); }
+.plan-card.featured .plan-badge { color: var(--ember-text); background: var(--ember-tint); }
 
 .plan-header { margin-bottom: 26px; }
 .plan-header h3 { font-family: var(--font-display); font-size: 28px; font-weight: 400; letter-spacing: -0.015em; margin-bottom: 18px; }

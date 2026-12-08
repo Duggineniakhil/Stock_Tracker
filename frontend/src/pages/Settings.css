@@ -21,7 +21,7 @@
 .subscription-status { display: flex; flex-direction: column; }
 .plan-details { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .current-plan-label { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; font-family: var(--font-display); font-size: 22px; }
-.plan-pill { font-family: var(--font-display); font-size: 34px; font-style: italic; letter-spacing: -0.02em; color: var(--brand); }
+.plan-pill { font-family: var(--font-display); font-size: 34px; font-style: italic; letter-spacing: -0.02em; color: var(--gold); }
 
 @media (max-width: 768px) {
     .settings-section { grid-template-columns: 1fr; gap: 16px; }

@@ -253,12 +253,12 @@ const Dashboard = () => {
             <header className="page-head">
                 <div>
                     <span className="eyebrow">{today}</span>
-                    <h1>{greeting}{firstName ? `, ${firstName}` : ''}</h1>
+                    <h1>{greeting}{firstName && <>, <em>{firstName}</em></>}</h1>
                     <p>Here's how your portfolio is doing today.</p>
                 </div>
                 <div className="dash-actions">
                     <Link to="/markets" className="btn btn-secondary btn-sm">Explore markets</Link>
-                    <Link to="/portfolio?add=1" className="btn btn-primary btn-sm">+ Add holding</Link>
+                    <Link to="/portfolio?add=1" className="btn btn-accent btn-sm">+ Add holding</Link>
                 </div>
             </header>
 
@@ -394,7 +394,7 @@ const Dashboard = () => {
                     <div className="empty-state">
                         <strong>Your portfolio is empty</strong>
                         <span>Add the stocks you own to track their value, performance and health score.</span>
-                        <Link to="/portfolio?add=1" className="btn btn-primary btn-sm">+ Add your first holding</Link>
+                        <Link to="/portfolio?add=1" className="btn btn-accent btn-sm">+ Add your first holding</Link>
                     </div>
                 )}
             </section>

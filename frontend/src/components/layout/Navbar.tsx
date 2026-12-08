@@ -106,7 +106,7 @@ const Navbar = () => {
                     ) : (
                         <>
                             <Link to="/login" className="nav-login desktop-only">Log in</Link>
-                            <Link to="/register" className="btn btn-primary btn-sm desktop-only">Get started</Link>
+                            <Link to="/register" className="btn btn-accent btn-sm desktop-only">Get started</Link>
                         </>
                     )}
 

@@ -130,7 +130,7 @@ const Alerts = () => {
                     <h1>Alerts</h1>
                     <p>Rules are checked every hour. Triggered alerts appear in the notification bell and on the Insights page.</p>
                 </div>
-                <button className="btn btn-primary btn-sm" onClick={() => { setShowAdd(!showAdd); setFormError(null); }} aria-expanded={showAdd}>
+                <button className={`btn ${showAdd ? 'btn-secondary' : 'btn-accent'} btn-sm`} onClick={() => { setShowAdd(!showAdd); setFormError(null); }} aria-expanded={showAdd}>
                     {showAdd ? 'Close' : '+ New rule'}
                 </button>
             </header>
@@ -235,7 +235,7 @@ const Alerts = () => {
                 <div className="empty-state">
                     <strong>No alert rules yet</strong>
                     <span>Create a rule to get notified when a stock hits a target price, makes a big move, or trades on unusual volume.</span>
-                    {!showAdd && <button className="btn btn-primary" onClick={() => setShowAdd(true)}>+ Create your first rule</button>}
+                    {!showAdd && <button className="btn btn-accent" onClick={() => setShowAdd(true)}>+ Create your first rule</button>}
                 </div>
             )}
         </div>

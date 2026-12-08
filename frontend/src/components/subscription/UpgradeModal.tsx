@@ -37,7 +37,7 @@ const UpgradeModal = ({ isOpen, onClose, featureName, requiredPlan = 'Student' }
                 </div>
 
                 <div className="modal-actions">
-                    <button className="btn btn-primary full-width" onClick={() => {
+                    <button className="btn btn-accent full-width" onClick={() => {
                         onClose();
                         navigate('/pricing');
                     }}>

@@ -77,7 +77,7 @@ const Onboarding = () => {
                             <div className="small-text">Daily AI analysis <strong>Enabled</strong></div>
                             <div className="small-text">Default alert threshold <strong>5% move</strong></div>
                         </div>
-                        <button className="btn btn-primary full-width" onClick={finish}>Go to dashboard</button>
+                        <button className="btn btn-accent full-width" onClick={finish}>Go to dashboard</button>
                     </div>
                 )}
             </div>

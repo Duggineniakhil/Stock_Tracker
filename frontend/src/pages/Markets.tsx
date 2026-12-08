@@ -188,7 +188,7 @@ const Markets = () => {
                                     {watchedSymbols.has(searchResult.symbol) ? (
                                         <span className="small-text accent-text">✓ In watchlist</span>
                                     ) : (
-                                        <button className="btn btn-primary btn-sm" onClick={() => handleAddToWatchlist(searchResult.symbol)}>
+                                        <button className="btn btn-accent btn-sm" onClick={() => handleAddToWatchlist(searchResult.symbol)}>
                                             + Watchlist
                                         </button>
                                     )}

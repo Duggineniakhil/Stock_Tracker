@@ -15,7 +15,7 @@
 .onboarding-logo { margin-bottom: 32px; }
 
 .progress-bar { height: 3px; margin-bottom: 36px; border-radius: 3px; background: var(--bg-sunken); overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 3px; background: var(--bg-ink); transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.progress-fill { height: 100%; border-radius: 3px; background: var(--ember); transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 .step-content { display: flex; flex-direction: column; animation: fadeInUp 0.35s ease both; }
 .step-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-orange); margin-bottom: 12px; }

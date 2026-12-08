@@ -199,7 +199,7 @@ const Portfolio = () => {
                         {exporting ? 'Exporting...' : 'Export CSV'}
                     </button>
                     <button
-                        className="btn btn-primary btn-sm"
+                        className={`btn ${showAddForm ? 'btn-secondary' : 'btn-accent'} btn-sm`}
                         onClick={() => { setShowAddForm(!showAddForm); setFormError(null); }}
                         aria-expanded={showAddForm}
                     >
@@ -344,7 +344,7 @@ const Portfolio = () => {
                             <strong>Your portfolio is empty</strong>
                             <span>Add a stock you own with its quantity and buy price to start tracking performance.</span>
                             {!showAddForm && (
-                                <button className="btn btn-primary" onClick={() => setShowAddForm(true)}>+ Add your first holding</button>
+                                <button className="btn btn-accent" onClick={() => setShowAddForm(true)}>+ Add your first holding</button>
                             )}
                         </div>
                     )}

@@ -159,7 +159,7 @@ const Landing = () => {
                         ) : (
                             <>
                                 <Link to="/login" className="lp-login">Log in</Link>
-                                <Link to="/register" className="btn btn-primary btn-sm">Start free <IconArrowRight size={14} /></Link>
+                                <Link to="/register" className="btn btn-accent btn-sm">Start free <IconArrowRight size={14} /></Link>
                             </>
                         )}
                     </div>
@@ -183,7 +183,7 @@ const Landing = () => {
                         into one calm place — so you spend less time watching the market and more time living.
                     </p>
                     <div className="lp-ctas">
-                        <Link to={cta.to} className="btn btn-primary btn-lg">{cta.label} <IconArrowRight size={16} /></Link>
+                        <Link to={cta.to} className="btn btn-accent btn-lg">{cta.label} <IconArrowRight size={16} /></Link>
                         <a href="#product" className="btn btn-secondary btn-lg">Take the tour</a>
                     </div>
                     <p className="lp-fine">Free plan · No card required · No broker login, ever</p>
@@ -222,8 +222,9 @@ const Landing = () => {
                 <div className="container">
                     <h2 className="lp-h2 center">Everything your portfolio <em>runs on</em></h2>
                     <div className="lp-pillars">
-                        {PILLARS.map((p) => (
+                        {PILLARS.map((p, i) => (
                             <article key={p.title} className="lp-pillar">
+                                <span className="lp-pillar-num">{String(i + 1).padStart(2, '0')}</span>
                                 <h3>{p.title}</h3>
                                 <p>{p.body}</p>
                                 <hr />
@@ -295,7 +296,7 @@ const Landing = () => {
                             </div>
                             <p className="lp-plan-blurb">{p.blurb}</p>
                             <div className="lp-plan-price"><b>{p.price}</b><span>{p.note}</span></div>
-                            <Link to={user ? '/pricing' : '/register'} className={`btn ${p.featured ? 'btn-primary' : 'btn-secondary'}`}>
+                            <Link to={user ? '/pricing' : '/register'} className={`btn ${p.featured ? 'btn-accent' : 'btn-secondary'}`}>
                                 {p.price === '$0' ? 'Start for free' : `Choose ${p.name}`}
                             </Link>
                             <ul>{p.features.map((f) => <li key={f}><IconCheck size={15} />{f}</li>)}</ul>
@@ -330,7 +331,7 @@ const Landing = () => {
                 <h2>Your portfolio, <em>in focus.</em></h2>
                 <p>Set up in a minute. Free for as long as you like.</p>
                 <div className="lp-ctas">
-                    <Link to={cta.to} className="btn btn-primary btn-lg">{cta.label} <IconArrowRight size={16} /></Link>
+                    <Link to={cta.to} className="btn btn-accent btn-lg">{cta.label} <IconArrowRight size={16} /></Link>
                     {!user && <Link to="/login" className="btn btn-secondary btn-lg">Log in</Link>}
                 </div>
             </section>

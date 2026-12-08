@@ -144,6 +144,20 @@
   --chart-tick: #9a958a;
   --chart-point-border: #ffffff;
   --on-brand: #ffffff;
+
+  /* Ember: the one warm accent. Orange = "start / add / emphasis". */
+  --ember: #e8590c;
+  --ember-strong: #c94a08;
+  --ember-tint: #fbe9dc;
+  --ember-line: #f3c7a6;
+  --on-ember: #ffffff;
+  --ember-text: #c2410c;          /* readable orange for italic emphasis */
+  --ember-glow: rgba(232, 89, 12, 0.10);
+  --ember-glow-2: rgba(232, 89, 12, 0.05);
+
+  /* Champagne: reserved for paid-plan identity */
+  --gold: #a07a2c;
+  --gold-tint: #f5ecd9;
 }
 
 /* ── Dark theme: warm charcoal, same editorial voice ── */
@@ -169,7 +183,7 @@
   --brand-tint: rgba(79, 174, 127, 0.14);
   --accent-green-dim: rgba(79, 174, 127, 0.1);
   --accent-green-glow: rgba(79, 174, 127, 0.25);
-  --accent-orange: #f0793a;
+  --accent-orange: #f2793a;
   --accent-blue: #86a6e6;
   --accent-blue-dim: rgba(134, 166, 230, 0.1);
   --accent-blue-glow: rgba(134, 166, 230, 0.25);
@@ -228,6 +242,18 @@
   --chart-tick: #7a766c;
   --chart-point-border: #1a1916;
   --on-brand: #0d1a13;
+
+  --ember: #f2793a;
+  --ember-strong: #ff9355;
+  --ember-tint: rgba(242, 121, 58, 0.14);
+  --ember-line: rgba(242, 121, 58, 0.35);
+  --on-ember: #1c0d04;
+  --ember-text: #f4a26b;
+  --ember-glow: rgba(242, 121, 58, 0.16);
+  --ember-glow-2: rgba(242, 121, 58, 0.06);
+
+  --gold: #d6b26a;
+  --gold-tint: rgba(214, 178, 106, 0.13);
 }
 
 html { transition: background-color 0.2s ease; }
@@ -275,7 +301,7 @@ h1, .h1, h2, .h2 {
 }
 h1, .h1 { font-size: var(--fs-h1); line-height: 1.02; margin-bottom: var(--sp-24); }
 h2, .h2 { font-size: var(--fs-h2); line-height: 1.08; margin-bottom: var(--sp-16); }
-h1 em, h2 em, .h1 em, .h2 em { font-style: italic; }
+h1 em, h2 em, .h1 em, .h2 em { font-style: italic; color: var(--ember-text); }
 h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
 h4, h5, h6 { font-weight: 600; letter-spacing: -0.01em; }
 
@@ -302,6 +328,9 @@ h4, h5, h6 { font-weight: 600; letter-spacing: -0.01em; }
 }
 .page-head p { color: var(--text-muted); font-size: 15px; max-width: 560px; }
 .page-head .eyebrow { margin-bottom: 14px; }
+
+.chip.ember { background: var(--ember-tint); color: var(--ember-text); }
+.chip.gold { background: var(--gold-tint); color: var(--gold); }
 
 /* Small mono label */
 .eyebrow {
@@ -349,6 +378,9 @@ h4, h5, h6 { font-weight: 600; letter-spacing: -0.01em; }
   box-shadow: 0 0 0 1px var(--border-strong) inset;
 }
 .btn-secondary:hover { background: var(--bg-surface-alt); color: var(--text-main); box-shadow: 0 0 0 1px var(--border-hover) inset; }
+
+.btn-accent { background: var(--ember); color: var(--on-ember); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 16px -6px var(--ember-line); }
+.btn-accent:hover { background: var(--ember-strong); color: var(--on-ember); }
 
 .btn-brand { background: var(--brand); color: var(--on-brand); }
 .btn-brand:hover { background: var(--brand-strong); color: var(--on-brand); }

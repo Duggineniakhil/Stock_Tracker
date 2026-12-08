@@ -26,7 +26,7 @@
 .admin-table tbody tr:hover { background: var(--bg-surface-alt); }
 
 .p-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
-.p-badge.pro { background: var(--brand-tint); color: var(--brand); }
+.p-badge.pro { background: var(--gold-tint); color: var(--gold); }
 .p-badge.student { background: var(--tint-info); color: var(--accent-blue); }
 .p-badge.free { background: var(--bg-sunken); color: var(--text-muted); }
 

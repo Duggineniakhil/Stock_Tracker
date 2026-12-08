@@ -93,7 +93,7 @@ const Pricing = () => {
         <div className="pricing-page">
             <header className="pricing-header">
                 <span className="eyebrow">Plans &amp; billing</span>
-                <h1>Pick the plan that fits how you invest</h1>
+                <h1>Pick the plan that fits <em>how you invest</em></h1>
                 <p>Start free and upgrade any time. Switch or downgrade whenever you like.</p>
             </header>
 
@@ -120,7 +120,7 @@ const Pricing = () => {
                         </ul>
 
                         <button 
-                            className={`btn ${plan.featured ? 'btn-primary' : 'btn-secondary'} full-width`}
+                            className={`btn ${plan.featured ? 'btn-accent' : 'btn-secondary'} full-width`}
                             disabled={plan.current || processingPlan !== null}
                             onClick={() => handleUpgrade(plan.slug, plan.name)}
                         >

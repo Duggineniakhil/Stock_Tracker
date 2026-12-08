@@ -1,4 +1,4 @@
-import { IconBell, IconCheck, IconSpark } from '../../components/ui/Icons';
+import { IconBell } from '../../components/ui/Icons';
 
 interface AuthShowcaseProps {
     variant: 'login' | 'register';
@@ -6,31 +6,24 @@ interface AuthShowcaseProps {
 
 const COPY = {
     login: {
-        title: 'Your markets, exactly where you left them.',
-        body: 'Live portfolio value, alerts that already fired, and fresh AI context — waiting the moment you sign in.',
+        title: <>Your markets, exactly <em>where you left them.</em></>,
+        note: 'Live value, alerts that already fired and fresh context from the AI Advisor — ready the moment you sign in.',
     },
     register: {
-        title: 'Investing clarity, from your first minute.',
-        body: 'Join in seconds and get a calm, real-time view of everything you own.',
+        title: <>Investing clarity, <em>from your first minute.</em></>,
+        note: 'Add what you own, set an alert or two, and let Quotra do the watching. Free for as long as you like.',
     },
 };
-
-const POINTS = ['Real-time quotes across global exchanges', 'Smart price alerts, delivered instantly', 'An AI advisor that knows your portfolio'];
 
 /** Brand side panel shared by the login and register pages. */
 const AuthShowcase = ({ variant }: AuthShowcaseProps) => {
     const copy = COPY[variant];
     return (
         <section className="auth-visual" aria-hidden="true">
-            <div className="auth-visual-grid" />
-            <div className="auth-visual-glow" />
-
             <div className="auth-visual-copy">
+                <span className="auth-kicker">Quotra</span>
                 <h2>{copy.title}</h2>
-                <p>{copy.body}</p>
-                <ul>
-                    {POINTS.map((p) => <li key={p}><IconCheck size={15} />{p}</li>)}
-                </ul>
+                <p>{copy.note}</p>
             </div>
 
             <div className="auth-mock">
@@ -39,27 +32,23 @@ const AuthShowcase = ({ variant }: AuthShowcaseProps) => {
                         <span>Portfolio value</span>
                         <span className="chip up">+1.73%</span>
                     </div>
-                    <div className="auth-mock-value">$128,420.55</div>
+                    <div className="auth-mock-value">$128,420<span>.55</span></div>
                     <svg viewBox="0 0 320 80" preserveAspectRatio="none">
-                        <defs>
-                            <linearGradient id="authfill" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0" stopColor="#10e39a" stopOpacity="0.3" />
-                                <stop offset="1" stopColor="#10e39a" stopOpacity="0" />
-                            </linearGradient>
-                        </defs>
-                        <path d="M0 64 C30 60 50 52 80 56 S130 40 160 44 S210 26 240 32 S290 12 320 8 L320 80 L0 80Z" fill="url(#authfill)" />
-                        <path d="M0 64 C30 60 50 52 80 56 S130 40 160 44 S210 26 240 32 S290 12 320 8" fill="none" stroke="#10e39a" strokeWidth="2" />
+                        <path d="M0 64 C30 60 50 52 80 56 S130 40 160 44 S210 26 240 32 S290 12 320 8 L320 80 L0 80Z" fill="#12804a" opacity="0.07" />
+                        <path d="M0 64 C30 60 50 52 80 56 S130 40 160 44 S210 26 240 32 S290 12 320 8" fill="none" stroke="#12804a" strokeWidth="1.8" />
                     </svg>
+                    <div className="auth-mock-rows">
+                        <div><b>NVDA</b><span>$24,512.00</span><em className="up">+41.2%</em></div>
+                        <div><b>AAPL</b><span>$18,940.10</span><em className="up">+12.8%</em></div>
+                    </div>
                 </div>
                 <div className="auth-mock-toast">
                     <IconBell size={15} />
-                    <div><b>AAPL hit your target</b><small>$189.42 · 2m ago</small></div>
-                </div>
-                <div className="auth-mock-toast violet">
-                    <IconSpark size={15} />
-                    <div><b>Diversification improved</b><small>Health score 86 → 89</small></div>
+                    <div><b>AAPL hit your target</b><small>$189.42 · 2 minutes ago</small></div>
                 </div>
             </div>
+
+            <p className="auth-foot">“Fewer numbers, the right numbers.”</p>
         </section>
     );
 };

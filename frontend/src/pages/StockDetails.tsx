@@ -152,7 +152,7 @@ const StockDetails = () => {
             const ctx = chartRef.current.getContext('2d');
             if (!ctx) return;
             const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-            const color = stock?.change >= 0 ? '0, 232, 135' : '240, 80, 80';
+            const color = stock?.change >= 0 ? '16, 227, 154' : '255, 92, 108';
             gradient.addColorStop(0, `rgba(${color}, 0.2)`);
             gradient.addColorStop(1, `rgba(${color}, 0)`);
 
@@ -186,10 +186,11 @@ const StockDetails = () => {
                         tooltip: {
                             mode: 'index',
                             intersect: false,
-                            backgroundColor: '#1a1a1a',
-                            titleColor: '#888',
-                            bodyColor: '#fff',
-                            borderColor: '#333',
+                            backgroundColor: '#11141b',
+                            titleColor: '#9097a6',
+                            bodyColor: '#eef0f4',
+                            borderColor: 'rgba(255,255,255,0.12)',
+                            cornerRadius: 10,
                             borderWidth: 1,
                             padding: 12,
                             displayColors: true,
@@ -206,13 +207,13 @@ const StockDetails = () => {
                         x: {
                             display: true,
                             grid: { display: false },
-                            ticks: { color: '#555', maxRotation: 0, autoSkip: true, maxTicksLimit: 6 }
+                            ticks: { color: '#5d6372', maxRotation: 0, autoSkip: true, maxTicksLimit: 6 }
                         },
                         y: {
                             display: true,
                             position: 'left',
-                            grid: { color: 'rgba(255,255,255,0.03)' },
-                            ticks: { color: '#555', callback: (val) => `$${val}` }
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#5d6372', callback: (val) => `$${val}` }
                         },
                         yRSI: {
                             display: indicators.rsi,
@@ -220,8 +221,8 @@ const StockDetails = () => {
                             min: 0,
                             max: 100,
                             grid: { display: false },
-                            ticks: { color: '#555' },
-                            title: { display: true, text: 'RSI', color: '#555' }
+                            ticks: { color: '#5d6372' },
+                            title: { display: true, text: 'RSI', color: '#5d6372' }
                         }
                     },
                     interaction: {
@@ -236,7 +237,7 @@ const StockDetails = () => {
                 chartInstance.current.data.datasets.push({
                     label: 'SMA (20)',
                     data: smaData,
-                    borderColor: 'rgba(56, 130, 220, 0.8)',
+                    borderColor: 'rgba(79, 140, 255, 0.85)',
                     borderWidth: 1.5,
                     borderDash: [5, 5],
                     pointRadius: 0,
@@ -250,7 +251,7 @@ const StockDetails = () => {
                 chartInstance.current.data.datasets.push({
                     label: 'RSI',
                     data: rsiData,
-                    borderColor: '#f0a500',
+                    borderColor: '#9b87ff',
                     borderWidth: 1.5,
                     pointRadius: 0,
                     fill: false,
@@ -260,18 +261,30 @@ const StockDetails = () => {
 
             chartInstance.current.update();
         }
-    }, [history, chartLoading, stock, indicators, range]);
+    }, [history, chartLoading, stock, indicators, range, loading]);
 
     const handleRangeChange = (r: string) => {
         setRange(r);
         loadHistory(r);
     };
 
-    if (loading) return <div className="page-loader">Fetching {symbol} Data...</div>;
+    if (loading) {
+        return (
+            <div className="stock-details-page">
+                <div className="skeleton" style={{ width: 90, height: 14, margin: '32px 0 24px' }} />
+                <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+                    <div className="skeleton" style={{ width: 56, height: 56, borderRadius: 14 }} />
+                    <div><div className="skeleton" style={{ width: 240, height: 26 }} /><div className="skeleton" style={{ width: 120, height: 14, marginTop: 10 }} /></div>
+                </div>
+                <div className="skeleton" style={{ width: 200, height: 44, marginTop: 32 }} />
+                <div className="skeleton" style={{ height: 420, borderRadius: 16, marginTop: 24 }} />
+            </div>
+        );
+    }
     
     if (error || !stock) return (
         <div className="error-page" style={{ textAlign: 'center', marginTop: '4rem' }}>
-            <h2 className="syne" style={{ marginBottom: '1rem' }}>Data Unavailable</h2>
+            <h2 style={{ fontSize: 24, marginBottom: 8 }}>Data unavailable</h2>
             <p className="muted" style={{ marginBottom: '2rem' }}>{error || 'This stock could not be loaded.'}</p>
             <div style={{ display: 'flex', gap: 'var(--sp-12)', justifyContent: 'center' }}>
                 <Link to="/markets" className="btn btn-secondary">Back to Markets</Link>
@@ -286,14 +299,14 @@ const StockDetails = () => {
 
     return (
         <div className="stock-details-page reveal">
-            <Link to="/markets" className="back-link">← Back to Markets</Link>
+            <Link to="/markets" className="back-link">← Markets</Link>
             <header className="sd-header">
                 <div className="sd-brand">
                     <div className="sd-logo">{stock.symbol.substring(0, 2)}</div>
                     <div>
-                        <h1 className="syne">{stock.name}</h1>
+                        <h1>{stock.name}</h1>
                         <div className="sd-meta">
-                            {stock.exchange ? `${stock.exchange}: ` : ''}{stock.symbol} • <SentimentBadge symbol={stock.symbol} />
+                            <span className="sd-ticker">{stock.exchange ? `${stock.exchange}: ` : ''}{stock.symbol}</span><SentimentBadge symbol={stock.symbol} />
                         </div>
                     </div>
                 </div>
@@ -349,11 +362,12 @@ const StockDetails = () => {
                 </div>
                 <div className="sd-chart-box">
                     <canvas ref={chartRef}></canvas>
-                    {chartLoading && <div className="chart-overlay">Loading Chart...</div>}
+                    {chartLoading && <div className="chart-overlay">Loading chart…</div>}
                     {!chartLoading && history.length === 0 && <div className="chart-overlay">No price history available for this range.</div>}
                 </div>
             </div>
 
+            <h2 className="sd-section-title">Key statistics</h2>
             <div className="sd-stats-grid">
                 <div className="sd-stat-item">
                     <span className="stat-label">Open</span>

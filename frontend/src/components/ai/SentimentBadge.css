@@ -1,37 +1,39 @@
 .sentiment-badge {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
+    margin-top: 8px;
     padding: 2px 8px;
-    border-radius: 6px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-top: 4px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 550;
+    letter-spacing: 0;
+    text-transform: capitalize;
 }
 
 .sentiment-badge.bullish {
-    background: rgba(0, 232, 135, 0.1);
-    color: #00e887;
-    border: 1px solid rgba(0, 232, 135, 0.2);
+    background: rgba(16, 227, 154, 0.08);
+    color: var(--market-green);
+    border: 1px solid rgba(16, 227, 154, 0.2);
 }
 
 .sentiment-badge.bearish {
-    background: rgba(240, 80, 80, 0.1);
-    color: #f05050;
-    border: 1px solid rgba(240, 80, 80, 0.2);
+    background: rgba(255, 92, 108, 0.08);
+    color: var(--market-red);
+    border: 1px solid rgba(255, 92, 108, 0.2);
 }
 
 .sentiment-badge.neutral {
-    background: rgba(255, 255, 255, 0.05);
-    color: #888;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
 }
 
 .sb-loading {
-    font-size: 0.7rem;
-    color: #555;
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--text-dim);
     animation: pulse 1.5s infinite;
 }
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { IconSearch, IconTrash } from '../components/ui/Icons';
 import { fetchWatchlist, fetchStockData, addToWatchlist, removeFromWatchlist, fetchTrending } from '../services/api';
 import SentimentBadge from '../components/ai/SentimentBadge';
 import Sparkline from '../components/Sparkline';
@@ -123,13 +124,27 @@ const Markets = () => {
         }
     };
 
-    if (loading) return <div className="page-loader">Scanning Markets...</div>;
+    if (loading) {
+        return (
+            <div className="markets-page">
+                <div className="page-head"><div><div className="skeleton" style={{ width: 200, height: 32 }} /><div className="skeleton" style={{ width: 340, height: 16, marginTop: 12 }} /></div></div>
+                <div className="skeleton" style={{ height: 52, borderRadius: 12 }} />
+                <div className="mkt-grid" style={{ marginTop: 32 }}>{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="skeleton" style={{ height: 190, borderRadius: 16 }} />)}</div>
+            </div>
+        );
+    }
 
     return (
         <div className="markets-page">
-            <header className="reveal" style={{ paddingTop: 'var(--sp-48)', paddingBottom: 'var(--sp-32)' }}>
-                <div className="hbadge"><span className="ldot"></span> Global Equities</div>
-                <h1 className="h1" style={{ margin: 0 }}>Market<br /><span className="g-text">Explorer.</span></h1>
+            <header className="page-head">
+                <div>
+                    <span className="eyebrow">Global equities</span>
+                    <h1>Markets</h1>
+                    <p>Search any ticker, follow what's trending, and keep your watchlist one glance away.</p>
+                </div>
+                <div className="mk-count">
+                    <b>{watchlist.length}</b> {watchlist.length === 1 ? 'stock' : 'stocks'} watched
+                </div>
             </header>
 
             {loadError && <div className="alert-banner error" role="alert">{loadError}</div>}
@@ -137,6 +152,8 @@ const Markets = () => {
 
             <div className="search-bar">
                 <label htmlFor="market-search" className="sr-only">Search by stock symbol</label>
+                <IconSearch size={18} className="search-icon" />
+                <kbd className="search-kbd">Enter</kbd>
                 <input
                     id="market-search"
                     type="search"
@@ -156,12 +173,12 @@ const Markets = () => {
                         ) : searchResult ? (
                             <>
                                 <button className="search-result-info" onClick={() => openStock(searchResult.symbol)}>
-                                    <div style={{ fontFamily: 'var(--font-site)', fontWeight: 800 }}>{searchResult.symbol}</div>
+                                    <div style={{ fontWeight: 600 }}>{searchResult.symbol}</div>
                                     <div className="small-text">{searchResult.name || searchResult.companyName}</div>
                                 </button>
                                 <div style={{ display: 'flex', gap: 'var(--sp-16)', alignItems: 'center' }}>
                                     <div style={{ textAlign: 'right' }}>
-                                        <div style={{ fontFamily: 'var(--font-site)', fontWeight: 700 }}>
+                                        <div style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
                                             ${(searchResult.currentPrice || searchResult.price)?.toFixed(2)}
                                         </div>
                                         <div className={`small-text ${searchResult.changePercent >= 0 ? 'up' : 'dn'}`}>
@@ -190,7 +207,7 @@ const Markets = () => {
 
             {trending.length > 0 && !searchQuery && (
                 <div className="trending-section reveal">
-                    <div className="sec-label">Trending Today</div>
+                    <div className="sec-label">Trending today</div>
                     <div className="trending-list">
                         {trending.map(s => (
                             <button key={s.symbol} className="trending-pill" onClick={() => openStock(s.symbol)}>
@@ -220,7 +237,10 @@ const Markets = () => {
                 </div>
             )}
 
-            <div className="sec-label">My Watchlist</div>
+            <div className="mk-section-head">
+                <h2 className="card-title">Watchlist</h2>
+                <span className="small-text">Click a card for charts, news and AI analysis</span>
+            </div>
             {watchlist.length > 0 ? (
                 <div className="mkt-grid">
                     {watchlist.map((s) => {
@@ -250,7 +270,7 @@ const Markets = () => {
                                             onClick={(e) => handleRemove(e, s)}
                                             onKeyDown={(e) => e.stopPropagation()}
                                         >
-                                            ×
+                                            <IconTrash size={14} />
                                         </button>
                                     </div>
                                 </div>

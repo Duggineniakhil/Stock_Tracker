@@ -81,7 +81,7 @@ const InsightCard = ({ hasHoldings }: InsightCardProps) => {
     return (
         <div className="insight-card reveal">
             <div className="ic-header">
-                <div className="ic-badge">✦ AI Insights</div>
+                <div className="ic-badge">■ AI insights</div>
                 {report && hasHoldings && (
                     <button
                         className="ic-refresh"
@@ -106,7 +106,7 @@ const InsightCard = ({ hasHoldings }: InsightCardProps) => {
                 </div>
             ) : hasHoldings ? (
                 <div className="ic-empty">
-                    <p className="muted">Get an AI review of your portfolio's diversification, risk and performance.</p>
+                    <p className="muted">A written review of your diversification, risk and performance.</p>
                     <button className="btn btn-primary" onClick={handleGenerate} disabled={generating}>
                         {generating ? 'Analyzing...' : 'Generate First Report'}
                     </button>

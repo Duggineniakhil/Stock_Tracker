@@ -97,7 +97,7 @@ const Dashboard = () => {
             const isTrendPositive = history.length > 1 ? history[history.length - 1].value >= history[0].value : true;
             const color = isTrendPositive ? '18, 128, 74' : '200, 55, 45';
 
-            gradient.addColorStop(0, `rgba(${color}, 0.22)`);
+            gradient.addColorStop(0, `rgba(${color}, 0.1)`);
             gradient.addColorStop(1, `rgba(${color}, 0)`);
 
             chartInstance.current = new Chart(ctx, {

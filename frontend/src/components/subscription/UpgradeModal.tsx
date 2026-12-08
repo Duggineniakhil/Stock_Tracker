@@ -18,7 +18,7 @@ const UpgradeModal = ({ isOpen, onClose, featureName, requiredPlan = 'Student' }
         <div className="modal-overlay">
             <div className="upgrade-modal" role="dialog" aria-modal="true">
                 <button className="close-btn" onClick={onClose} aria-label="Close">&times;</button>
-                <div className="modal-icon" aria-hidden="true">✦</div>
+                <div className="modal-icon" aria-hidden="true">■</div>
                 <h2>Unlock {featureName}</h2>
                 <p className="small-text">
                     This is a premium feature available on our <strong>{requiredPlan}</strong> and <strong>Pro</strong> plans.

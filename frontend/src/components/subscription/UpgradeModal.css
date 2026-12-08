@@ -7,9 +7,9 @@
     display: grid;
     place-items: center;
     padding: 24px;
-    background: rgba(20, 20, 15, 0.35);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(20, 20, 15, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     animation: modalFade 0.2s ease both;
 }
 @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
@@ -18,63 +18,32 @@
     position: relative;
     width: 100%;
     max-width: 440px;
-    padding: 32px;
+    padding: 36px 32px 28px;
     border-radius: 20px;
-    border: 1px solid var(--border-strong);
-    background:
-        radial-gradient(400px 200px at 50% 0%, rgba(232, 89, 12, 0.096), transparent 70%),
-        var(--bg-elevated);
-    box-shadow: var(--shadow-pop);
-    text-align: center;
-    animation: aiModalIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    background: var(--bg-surface);
+    box-shadow: 0 40px 80px -20px rgba(20, 20, 15, 0.4);
+    text-align: left;
+    animation: modalIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-@keyframes aiModalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-.close-btn {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 32px;
-    height: 32px;
-    display: grid;
-    place-items: center;
-    border-radius: 8px;
-    font-size: 20px;
-    color: var(--text-muted);
-}
+.close-btn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 999px; font-size: 20px; color: var(--text-muted); }
 .close-btn:hover { color: var(--text-main); background: var(--bg-hover); }
 
-.modal-icon {
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    margin: 0 auto 18px;
-    border-radius: 15px;
-    font-size: 22px;
-    color: #fff;
-    background: linear-gradient(135deg, var(--brand), var(--accent-orange));
-    box-shadow: 0 12px 36px -8px rgba(232, 89, 12, 0.48);
-}
+.modal-icon { display: inline-block; margin-bottom: 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-orange); }
+.modal-icon::after { content: ' Premium feature'; }
 
-.upgrade-modal h2 { font-size: 22px; letter-spacing: -0.03em; margin-bottom: 8px; }
-.upgrade-modal p { font-size: 14px; color: var(--text-muted); margin-bottom: 22px; }
+.upgrade-modal h2 { font-size: 34px; line-height: 1.05; margin-bottom: 12px; }
+.upgrade-modal p { font-size: 14.5px; color: var(--text-muted); margin-bottom: 24px; }
 .upgrade-modal p strong { color: var(--text-main); }
 
-.plan-comparison-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
-.mini-plan {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 14px;
-    border-radius: 12px;
-    border: 1px solid var(--border-subtle);
-    background: rgba(20, 20, 15, 0.018);
-}
-.mini-plan.featured { border-color: rgba(29, 107, 71, 0.35); background: var(--accent-green-dim); }
-.plan-name { font-size: 13px; color: var(--text-muted); }
-.featured .plan-name { color: var(--accent-green); }
-.plan-price { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.plan-comparison-mini { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 24px; border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; }
+.mini-plan { display: flex; flex-direction: column; gap: 2px; padding: 16px; }
+.mini-plan + .mini-plan { border-left: 1px solid var(--border-subtle); }
+.mini-plan.featured { background: var(--bg-surface-alt); }
+.plan-name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.featured .plan-name { color: var(--brand); }
+.plan-price { font-family: var(--font-display); font-size: 26px; letter-spacing: -0.02em; }
 
 .modal-actions { display: flex; flex-direction: column; gap: 8px; }
 .full-width { width: 100%; }

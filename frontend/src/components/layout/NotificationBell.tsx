@@ -98,7 +98,7 @@ const NotificationBell = () => {
             {isOpen && (
                 <div className="notif-dropdown reveal">
                     <div className="notif-header">
-                        <span className="syne">Notifications</span>
+                        <span className="notif-title">Notifications</span>
                         {unreadCount > 0 && (
                             <button className="mark-all" onClick={handleMarkAllRead}>Mark all read</button>
                         )}

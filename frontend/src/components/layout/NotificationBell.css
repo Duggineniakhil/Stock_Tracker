@@ -30,7 +30,7 @@
     position: absolute;
     top: 4px;
     right: 4px;
-    background: var(--accent-green);
+    background: var(--accent-orange);
     color: #ffffff;
     font-size: 10px;
     font-weight: 700;
@@ -166,3 +166,8 @@
 .view-all:hover {
     color: var(--text-main);
 }
+
+.notif-title { font-family: var(--font-display); font-size: 20px !important; font-weight: 400 !important; letter-spacing: -0.015em; }
+.notif-item.unread { box-shadow: inset 2px 0 0 var(--accent-orange) !important; background: #fdf6f0 !important; }
+.notif-dropdown { background: var(--bg-surface) !important; border-color: var(--border-subtle) !important; }
+.notif-symbol { font-weight: 600 !important; }

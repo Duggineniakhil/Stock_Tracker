@@ -1,99 +1,53 @@
 /* ═══════════════ Onboarding ═══════════════ */
 
-.onboarding-page {
-    display: grid;
-    place-items: center;
-    min-height: calc(100vh - 64px - 160px);
-    padding: 48px 0;
-}
+.onboarding-page { display: grid; place-items: center; min-height: calc(100vh - 64px - 160px); padding: 56px 0; }
 
 .onboarding-card {
-    position: relative;
     width: 100%;
-    max-width: 520px;
-    padding: 36px;
+    max-width: 540px;
+    padding: 40px;
     border-radius: 20px;
-    border: 1px solid var(--border-strong);
-    background:
-        radial-gradient(500px 220px at 50% 0%, rgba(29, 107, 71, 0.08), transparent 70%),
-        var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
     box-shadow: var(--shadow-pop);
 }
 
-.onboarding-logo { margin-bottom: 28px; }
+.onboarding-logo { margin-bottom: 32px; }
 
-.progress-bar {
-    height: 4px;
-    margin-bottom: 32px;
-    border-radius: 4px;
-    background: rgba(20, 20, 15, 0.054);
-    overflow: hidden;
-}
-.progress-fill {
-    height: 100%;
-    border-radius: 4px;
-    background: linear-gradient(90deg, var(--brand), #2f5aa8);
-    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
+.progress-bar { height: 3px; margin-bottom: 36px; border-radius: 3px; background: var(--bg-sunken); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; background: var(--bg-ink); transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 .step-content { display: flex; flex-direction: column; animation: fadeInUp 0.35s ease both; }
-.step-kicker { font-size: 12.5px; font-weight: 500; color: var(--accent-green); margin-bottom: 10px; }
+.step-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-orange); margin-bottom: 12px; }
 .step-icon { display: none; }
-.step-content h1 {
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.2;
-    margin-bottom: 8px;
-}
-.step-content p { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
+.step-content h1 { font-size: 40px; line-height: 1.05; margin-bottom: 12px; }
+.step-content p { font-size: 15px; color: var(--text-muted); margin-bottom: 26px; }
 
-.options-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 28px;
-}
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 30px; }
 
 .option-btn {
-    height: 52px;
-    padding: 0 16px;
+    height: 56px;
+    padding: 0 18px;
     border-radius: 12px;
     text-align: left;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 500;
-    color: var(--text-muted);
-    border: 1px solid var(--border-subtle);
-    background: rgba(20, 20, 15, 0.018);
-    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-.option-btn:hover { color: var(--text-main); border-color: var(--border-strong); }
-.option-btn.selected {
     color: var(--text-main);
-    border-color: rgba(29, 107, 71, 0.5);
-    background: var(--accent-green-dim);
-    box-shadow: 0 0 0 3px rgba(29, 107, 71, 0.08);
-}
-
-.summary-box {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 28px;
-    border-radius: 12px;
     border: 1px solid var(--border-subtle);
-    overflow: hidden;
+    background: var(--bg-surface-alt);
+    transition: border-color 0.15s ease, background 0.15s ease;
 }
-.summary-box > div {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 16px;
-}
+.option-btn:hover { border-color: var(--border-strong); }
+.option-btn.selected { border-color: var(--text-main); background: var(--bg-surface); box-shadow: 0 0 0 1px var(--text-main) inset; }
+
+.summary-box { display: flex; flex-direction: column; margin-bottom: 30px; border-radius: 12px; border: 1px solid var(--border-subtle); overflow: hidden; }
+.summary-box > div { display: flex; justify-content: space-between; padding: 14px 18px; }
 .summary-box > div + div { border-top: 1px solid var(--border-subtle); }
-.summary-box strong { color: var(--accent-green); font-weight: 550; }
+.summary-box strong { font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; color: var(--brand); }
 
 .onboarding-card .full-width { width: 100%; }
 
 @media (max-width: 520px) {
-    .onboarding-card { padding: 24px; }
+    .onboarding-card { padding: 26px; }
     .options-grid { grid-template-columns: 1fr; }
 }

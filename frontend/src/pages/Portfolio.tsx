@@ -2,11 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchPortfolio, fetchPortfolioAllocation, addHolding, deleteHolding, exportPortfolioCSV } from '../services/api';
 import { Chart, registerables } from 'chart.js';
+import { IconTrash } from '../components/ui/Icons';
 import './Portfolio.css';
 
 Chart.register(...registerables);
 
-const COLORS = ['#00e887', '#3882dc', '#f0a500', '#a66cff', '#ff6b8b', '#2ad4d4', '#ffd166', '#8fa3bf'];
+const COLORS = ['#10e39a', '#4f8cff', '#9b87ff', '#ffc042', '#ff7a8a', '#5ee7ff', '#f472b6', '#8fa3bf'];
 const CONCENTRATION_THRESHOLD = 40;
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
@@ -91,12 +92,14 @@ const Portfolio = () => {
                 datasets: [{
                     data: allocation.map(a => a.percentage),
                     backgroundColor: allocation.map((_, i) => COLORS[i % COLORS.length]),
-                    borderWidth: 0,
-                    hoverOffset: 10
+                    borderWidth: 3,
+                    borderColor: '#0c0e13',
+                    borderRadius: 4,
+                    hoverOffset: 6
                 }]
             },
             options: {
-                cutout: '75%',
+                cutout: '78%',
                 plugins: {
                     legend: { display: false }
                 },
@@ -154,21 +157,38 @@ const Portfolio = () => {
         }
     };
 
-    if (loading) return <div className="page-loader">Loading Portfolio Details...</div>;
+    if (loading) {
+        return (
+            <div className="portfolio-page">
+                <div className="page-head"><div><div className="skeleton" style={{ width: 200, height: 32 }} /><div className="skeleton" style={{ width: 320, height: 16, marginTop: 12 }} /></div></div>
+                <div className="portfolio-grid">
+                    <div>{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton" style={{ height: 72, borderRadius: 14, marginBottom: 10 }} />)}</div>
+                    <div className="skeleton" style={{ height: 420, borderRadius: 16 }} />
+                </div>
+            </div>
+        );
+    }
+
+    const totalValue = holdings.reduce((sum, h) => sum + (h.currentPrice || 0) * h.quantity, 0);
+    const totalPL = holdings.reduce((sum, h) => sum + (h.profitLoss ?? 0), 0);
+    const totalCost = totalValue - totalPL;
+    const totalPLPct = totalCost > 0 ? (totalPL / totalCost) * 100 : 0;
+    const money = (n: number) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     const hasHoldings = holdings.length > 0;
     const strategyTip = getStrategyTip(allocation);
 
     return (
         <div className="portfolio-page">
-            <header className="portfolio-header reveal">
+            <header className="page-head">
                 <div>
-                    <div className="hbadge"><span className="ldot"></span> Assets & Allocation</div>
-                    <h1 className="h1" style={{ margin: 0 }}>Detailed<br /><span className="g-text">Portfolio.</span></h1>
+                    <span className="eyebrow">Assets &amp; allocation</span>
+                    <h1>Portfolio</h1>
+                    <p>Every position you hold, how it's performing, and how your money is spread.</p>
                 </div>
                 <div className="portfolio-actions">
                     <button
-                        className="btn btn-outline"
+                        className="btn btn-secondary btn-sm"
                         onClick={handleExport}
                         disabled={!hasHoldings || exporting}
                         title={hasHoldings ? 'Download your holdings as a CSV file' : 'Add holdings to export'}
@@ -176,11 +196,11 @@ const Portfolio = () => {
                         {exporting ? 'Exporting...' : 'Export CSV'}
                     </button>
                     <button
-                        className="btn btn-primary"
+                        className="btn btn-primary btn-sm"
                         onClick={() => { setShowAddForm(!showAddForm); setFormError(null); }}
                         aria-expanded={showAddForm}
                     >
-                        {showAddForm ? 'Close' : '+ Add Asset'}
+                        {showAddForm ? 'Close' : '+ Add holding'}
                     </button>
                 </div>
             </header>
@@ -188,8 +208,27 @@ const Portfolio = () => {
             {loadError && <div className="alert-banner error" role="alert">{loadError}</div>}
             {actionError && <div className="alert-banner error" role="alert">{actionError}</div>}
 
+            {hasHoldings && (
+                <section className="pf-summary" aria-label="Portfolio totals">
+                    <div><span>Market value</span><b>${money(totalValue)}</b></div>
+                    <div><span>Cost basis</span><b>${money(totalCost)}</b></div>
+                    <div>
+                        <span>Total return</span>
+                        <b className={totalPL >= 0 ? 'up' : 'dn'}>
+                            {totalPL >= 0 ? '+' : '-'}${money(Math.abs(totalPL))}
+                            <small> {totalPL >= 0 ? '+' : ''}{totalPLPct.toFixed(2)}%</small>
+                        </b>
+                    </div>
+                    <div><span>Positions</span><b>{holdings.length}</b></div>
+                </section>
+            )}
+
             {showAddForm && (
                 <div className="card reveal add-card">
+                    <div className="add-card-head">
+                        <h2 className="card-title">Add a holding</h2>
+                        <p className="small-text">Enter the ticker, how many shares you own, and what you paid.</p>
+                    </div>
                     <form className="add-asset-form" onSubmit={handleAdd}>
                         <div className="input-group">
                             <label htmlFor="asset-symbol">Symbol</label>
@@ -218,7 +257,7 @@ const Portfolio = () => {
                             />
                         </div>
                         <div className="input-group">
-                            <label htmlFor="asset-price">Buy Price ($)</label>
+                            <label htmlFor="asset-price">Buy price ($)</label>
                             <input
                                 id="asset-price"
                                 type="number"
@@ -231,7 +270,7 @@ const Portfolio = () => {
                             />
                         </div>
                         <div className="input-group">
-                            <label htmlFor="asset-date">Buy Date</label>
+                            <label htmlFor="asset-date">Buy date</label>
                             <input
                                 id="asset-date"
                                 type="date"
@@ -242,7 +281,7 @@ const Portfolio = () => {
                             />
                         </div>
                         <button type="submit" className="btn btn-primary" disabled={submitting}>
-                            {submitting ? 'Adding...' : 'Add Asset'}
+                            {submitting ? 'Adding…' : 'Add holding'}
                         </button>
                     </form>
                     {formError && <div className="alert-banner error" role="alert">{formError}</div>}
@@ -251,7 +290,10 @@ const Portfolio = () => {
 
             <div className="portfolio-grid">
                 <div className="holdings-section">
-                    <div className="sec-label">My Holdings</div>
+                    <div className="pf-list-head">
+                        <h2 className="card-title">Holdings</h2>
+                        {hasHoldings && <span className="small-text">Value · Return</span>}
+                    </div>
                     {hasHoldings ? holdings.map((h, i) => {
                         const holdingId = h.id || h._id;
                         const buyPrice = h.buyPrice ?? h.buy_price;
@@ -289,7 +331,7 @@ const Portfolio = () => {
                                         }}
                                         onKeyDown={(e) => e.stopPropagation()}
                                     >
-                                        Remove
+                                        <IconTrash size={14} />
                                     </button>
                                 </div>
                             </div>
@@ -306,23 +348,24 @@ const Portfolio = () => {
                 </div>
 
                 <div className="card allocation-card reveal">
-                    <div className="allocation-title h2">
-                        Current Allocation
+                    <div className="allocation-title">
+                        <h2 className="card-title">Allocation</h2>
+                        <span className="small-text">By market value</span>
                     </div>
                     {allocation.length > 0 ? (
                         <>
                             <div className="alloc-chart-box">
                                 <canvas ref={chartRef} aria-label="Portfolio allocation chart" role="img"></canvas>
                                 <div className="alloc-center-val">
-                                    <span className="small-text muted">ASSETS</span>
-                                    <span className="syne h3">{allocation.length}</span>
+                                    <span className="alloc-center-num">{allocation.length}</span>
+                                    <span className="small-text muted">assets</span>
                                 </div>
                             </div>
                             <div className="alloc-list">
                                 {allocation.map((a, i) => (
                                     <div className="alloc-item" key={a.symbol}>
                                         <div className="alloc-info">
-                                            <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>{a.symbol}</span>
+                                            <span className="alloc-sym"><i style={{ background: COLORS[i % COLORS.length] }} />{a.symbol}</span>
                                             <span className="muted">{a.percentage.toFixed(1)}%</span>
                                         </div>
                                         <div className="alloc-bar-bg">
@@ -345,7 +388,7 @@ const Portfolio = () => {
                     )}
                     {strategyTip && (
                         <div className="strategy-card">
-                            <div className="strat-lbl">STRATEGY TIP</div>
+                            <div className="strat-lbl">✦ Strategy tip</div>
                             <div className="strat-body">{strategyTip}</div>
                         </div>
                     )}

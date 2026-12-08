@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import Logo from '../../components/layout/Logo';
+import AuthShowcase from './AuthShowcase';
 import './auth.css';
 
 const Login = () => {
@@ -47,51 +49,15 @@ const Login = () => {
     return (
         <div className="auth-page">
             <div className="auth-shell">
-                <section className="auth-visual" aria-hidden="true">
-                    <Link to="/" className="auth-brand">
-                        <span className="ldot"></span>Quotra
-                    </Link>
-
-                    <div className="auth-visual-copy">
-                        <span className="auth-kicker">Daily signal</span>
-                        <h1>Return to your market cockpit.</h1>
-                        <p>Portfolio pulse, alerts, sentiment, and watchlists in one cinematic command view.</p>
-                    </div>
-
-                    <div className="auth-dashboard">
-                        <div className="dashboard-glowline"></div>
-                        <div className="dash-topline">
-                            <span>Portfolio pulse</span>
-                            <strong>+8.4%</strong>
-                        </div>
-                        <div className="dash-chart">
-                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                        </div>
-                        <div className="dash-grid">
-                            <div>
-                                <span>Signal</span>
-                                <strong>BUY</strong>
-                            </div>
-                            <div>
-                                <span>Risk</span>
-                                <strong>LOW</strong>
-                            </div>
-                        </div>
-                        <div className="ticker-strip">
-                            <span>MSFT +0.92%</span>
-                            <span>AMZN +2.31%</span>
-                            <span>META -0.18%</span>
-                        </div>
-                    </div>
-                </section>
+                <AuthShowcase variant="login" />
 
                 <div className="auth-card">
                     <div className="auth-header">
-                        <Link to="/" className="logo auth-card-logo">
-                            <span className="ldot"></span>Quotra
+                        <Link to="/" className="auth-card-logo" aria-label="Quotra home">
+                            <Logo size={28} />
                         </Link>
-                        <h2>Welcome back</h2>
-                        <p>Sign in and pick up right where your portfolio left off.</p>
+                        <h1>Welcome back</h1>
+                        <p>Sign in to your Quotra workspace.</p>
                     </div>
 
                     <button
@@ -109,14 +75,14 @@ const Login = () => {
                         Continue with Google
                     </button>
 
-                    <div className="auth-divider">Or continue with email</div>
+                    <div className="auth-divider"><span>or</span></div>
 
                     <form className="auth-form" onSubmit={handleSubmit}>
                         {successMsg && <div className="auth-success">{successMsg}</div>}
                         {error && <div className="auth-error" role="alert">{error}</div>}
 
                         <div className="input-group">
-                            <label htmlFor="login-email-address">Email Address</label>
+                            <label htmlFor="login-email-address">Email</label>
                             <input
                                 id="login-email-address"
                                 type="email"
@@ -145,6 +111,8 @@ const Login = () => {
                             {loading ? 'Signing in...' : 'Sign in'}
                         </button>
                     </form>
+
+                    <p className="auth-legal">By continuing you agree to Quotra's Terms and Privacy Policy.</p>
 
                     <div className="auth-footer">
                         Don't have an account? <Link to="/register">Create account</Link>

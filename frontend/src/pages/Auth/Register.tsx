@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import Logo from '../../components/layout/Logo';
+import AuthShowcase from './AuthShowcase';
 import './auth.css';
 
 const Register = () => {
@@ -55,51 +57,15 @@ const Register = () => {
     return (
         <div className="auth-page">
             <div className="auth-shell">
-                <section className="auth-visual" aria-hidden="true">
-                    <Link to="/" className="auth-brand">
-                        <span className="ldot"></span>Quotra
-                    </Link>
-
-                    <div className="auth-visual-copy">
-                        <span className="auth-kicker">Market clarity</span>
-                        <h1>Design your investing command center.</h1>
-                        <p>Turn watchlists, holdings, and AI market context into a portfolio view that feels alive.</p>
-                    </div>
-
-                    <div className="auth-dashboard">
-                        <div className="dashboard-glowline"></div>
-                        <div className="dash-topline">
-                            <span>Live watchlist</span>
-                            <strong>+12.8%</strong>
-                        </div>
-                        <div className="dash-chart">
-                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                        </div>
-                        <div className="dash-grid">
-                            <div>
-                                <span>Assets</span>
-                                <strong>18</strong>
-                            </div>
-                            <div>
-                                <span>Alerts</span>
-                                <strong>07</strong>
-                            </div>
-                        </div>
-                        <div className="ticker-strip">
-                            <span>AAPL +1.42%</span>
-                            <span>NVDA +3.08%</span>
-                            <span>TSLA -0.64%</span>
-                        </div>
-                    </div>
-                </section>
+                <AuthShowcase variant="register" />
 
                 <div className="auth-card">
                     <div className="auth-header">
-                        <Link to="/" className="logo auth-card-logo">
-                            <span className="ldot"></span>Quotra
+                        <Link to="/" className="auth-card-logo" aria-label="Quotra home">
+                            <Logo size={28} />
                         </Link>
-                        <h2>Create account</h2>
-                        <p>Start tracking your portfolio with sharper daily context.</p>
+                        <h1>Create your account</h1>
+                        <p>Free forever. No credit card required.</p>
                     </div>
 
                     <button
@@ -117,17 +83,17 @@ const Register = () => {
                         Continue with Google
                     </button>
 
-                    <div className="auth-divider">Or continue with email</div>
+                    <div className="auth-divider"><span>or</span></div>
 
                     <form className="auth-form" onSubmit={handleSubmit}>
                         {error && <div className="auth-error" role="alert">{error}</div>}
 
                         <div className="input-group">
-                            <label htmlFor="register-full-name">Full Name</label>
+                            <label htmlFor="register-full-name">Full name</label>
                             <input
                                 id="register-full-name"
                                 type="text"
-                                placeholder="John Doe"
+                                placeholder="Jane Cooper"
                                 autoComplete="name"
                                 required
                                 value={name}
@@ -136,7 +102,7 @@ const Register = () => {
                         </div>
 
                         <div className="input-group">
-                            <label htmlFor="register-email-address">Email Address</label>
+                            <label htmlFor="register-email-address">Email</label>
                             <input
                                 id="register-email-address"
                                 type="email"
@@ -171,6 +137,8 @@ const Register = () => {
                             {loading ? 'Creating account...' : 'Create account'}
                         </button>
                     </form>
+
+                    <p className="auth-legal">By continuing you agree to Quotra's Terms and Privacy Policy.</p>
 
                     <div className="auth-footer">
                         Already have an account? <Link to="/login">Sign in</Link>
